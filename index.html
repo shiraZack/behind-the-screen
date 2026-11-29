@@ -70,12 +70,92 @@ h3{font-size:19px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .three .panel{padding:26px;gap:8px;align-content:start}
 blockquote{margin:0;font-size:21px;line-height:1.5}
+.qmsg{display:grid;gap:8px}
+.qmsg small{font:600 13px var(--body);letter-spacing:.04em;color:var(--mut);display:flex;align-items:center;gap:8px}
+.qmsg small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.qmsg blockquote{background:#060720;border-radius:18px;padding:16px 20px;border-inline-start:4px solid var(--c)}
+[data-quiz] h3{color:var(--c);font-size:21px;display:flex;gap:12px;align-items:center;margin:0;padding-top:4px}
+[data-quiz] h3::before{content:"?";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,transparent);border:2px solid var(--c);font:800 16px var(--disp)}
+/* prizes: mini layer cards */
+.mc{position:relative;width:46px;aspect-ratio:5/7;border-radius:10px;display:grid;place-items:center;background:#0b0d2b;border:2px dashed #2c3170;opacity:.55;transition:opacity .4s,background .4s,box-shadow .4s;outline:none}
+.mc .mcf{font:800 20px var(--disp);color:#3a3f7a}
+.mc.star{border-radius:50%;aspect-ratio:1}
+.mc.on,.mc.show{opacity:1;border:0;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 34%,#0b0d2b),color-mix(in srgb,var(--c) 10%,#0b0d2b));box-shadow:5px 5px 12px var(--lo),0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.mc.on .mcf,.mc.show .mcf{color:color-mix(in srgb,var(--c) 45%,#03041a);text-shadow:1px 1px 0 color-mix(in srgb,var(--c) 80%,white),-1px -1px 1px rgba(0,0,15,.6)}
+.mcs{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font:700 11px var(--body);background:var(--c);color:#06071d;border-radius:999px;padding:1px 6px;line-height:1.4}
+.mc:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.mc.pop{animation:pop .8s ease-out}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.tip{position:absolute;z-index:30;top:50%;left:calc(100% + 12px);transform:translateY(-50%);width:210px;padding:10px 14px;border-radius:12px;background:#1b1f52;box-shadow:0 8px 24px rgba(0,0,0,.45);font:400 13.5px/1.45 var(--body);color:var(--fg);text-align:right;display:none}
+.tip b{display:block;font-size:15px;color:var(--c)}.tip strong{color:var(--act)}.tip em{font-style:normal;color:var(--mut)}
+.mc:hover .tip,.mc:focus .tip{display:block}
+.badges{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.badge{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;width:130px}
+.badge .mc{width:74px;border-radius:14px}.badge .mc.star{width:96px;border-radius:50%}.badge .mc .mcf{font-size:32px}
+.badge b{font-size:16px}.badge small{font-size:14px;color:var(--mut)}.badge.on small{color:var(--act);font-weight:700}
+.badge:not(.on) b{color:var(--mut)}
+/* rail */
+.rail{position:fixed;z-index:20;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:18px;background:rgba(7,9,37,.94);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 2px 2px 6px var(--hi)}
+.rcards{display:flex;gap:8px;align-items:center}.rcards .mc{width:34px}.rcards .mc.star{width:40px}.rcards .mc .mcf{font-size:15px}
+.rq{width:30px;height:30px;border-radius:50%;border:2px solid var(--mut);background:none;color:var(--fg);font:800 15px var(--disp);cursor:pointer;flex:none}
+.rscore{display:grid;justify-items:center;line-height:1;min-width:44px}.rscore b{font:800 20px var(--disp);color:var(--act)}.rscore small{font-size:11px;color:var(--mut)}
+.rhelp{position:absolute;z-index:40;bottom:calc(100% + 10px);left:0;width:min(340px,calc(100vw - 24px));padding:18px 20px;border-radius:18px;background:#141845;box-shadow:0 14px 40px rgba(0,0,0,.55);display:grid;gap:10px;text-align:right}
+.rhelp h3{margin:0;font-size:18px}.rhelp p{margin:0;font-size:14px;color:var(--mut)}
+.rhelp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rhelp li{display:flex;gap:12px;align-items:center}.rhelp li .mc{width:34px;flex:none}.rhelp li .mc.star{width:38px}.rhelp li .mcf{font-size:15px}.rhelp li b{display:block;font-size:15px}.rhelp li span{font-size:13.5px;color:var(--mut)}
+.rhelp .btn{justify-self:start}
+.tip{top:auto;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:190px}
+body.has-rail main{padding-bottom:110px}
+@media(min-width:1300px){.rail{left:24px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;padding:14px 10px}.rcards{flex-direction:column;gap:14px}.rcards .mc{width:44px}.rcards .mc.star{width:48px}.rcards .mc .mcf{font-size:19px}.rhelp{bottom:auto;top:0;left:calc(100% + 14px)}.tip{bottom:auto;top:50%;left:calc(100% + 12px);transform:translateY(-50%);width:210px}body.has-rail main{padding-bottom:40px}}
+/* name */
+.nm{display:grid;gap:6px;justify-items:center;color:var(--mut);font-size:15px}
+#uname{font:500 18px var(--body);color:var(--fg);background:#0a0c2a;border:2px solid #2a2f6a;border-radius:14px;padding:11px 16px;width:min(260px,80vw);text-align:center}
+#uname:focus{border-color:var(--act);outline:none}
+.hi{font-size:19px;font-weight:500;margin:0}
+/* tickets: compact page */
+main:has(#tk){gap:18px;padding-block:18px 40px}
+.thead{display:grid;gap:4px}.thead h1{font-size:clamp(26px,3.4vw,38px)}.thead .lead{font-size:17px;margin:0}
+.tk{display:grid;gap:14px;scroll-margin-top:80px}
+.tab{padding:7px 14px}
+.tq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;background:var(--surf);border-radius:24px;padding:20px;box-shadow:10px 10px 26px var(--lo),-5px -5px 18px rgba(60,68,160,.18)}
+.tq-side{display:grid;gap:12px}
+.tq .opts{gap:9px}.tq .opt{font-size:15.5px;line-height:1.45;padding:9px 14px;border-radius:12px}
+.tq .row{gap:10px}.tq .row .btn{font-size:15px;padding:10px 18px}
+.tnav{display:flex;gap:10px;margin-inline-start:auto}
+.tq .fb{padding:11px 14px;font-size:15px}
+/* CRM: a light app screen inside the dark space */
+.crm{border-radius:14px;background:#f4f6fc;color:#1d2142;overflow:hidden;font-size:14.5px;box-shadow:0 0 0 6px #05061a,0 0 0 7px #2a2f6e,0 18px 40px rgba(0,0,0,.5)}
+.crm-win{display:flex;gap:10px;align-items:center;padding:7px 12px;background:#dfe4f4;color:#5a6090;font-size:12px;font-weight:500}
+.dotz{display:flex;gap:5px}.dotz i{width:9px;height:9px;border-radius:50%;background:#ff7b72}.dotz i+i{background:#f5c04a}.dotz i+i+i{background:#4fd18b}
+.crm-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;background:#fff;border-bottom:1px solid #e1e5f2}
+.crm-id{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:#3b4590;margin-inline-end:auto}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e9ecf7;color:#4a5080}
+.pill.st{background:#e3ebff;color:#2f5bd8}.pill.st.ok{background:#dcf7ee;color:#108a63}
+.pill.p1{background:#fff0e0;color:#b85f00}.pill.p2{background:#ffe5e2;color:#c0392b}
+.crm-body{padding:12px 14px;display:grid;gap:10px}
+.crm-from{display:flex;gap:10px;align-items:center}.crm-from b{color:#1d2142}.crm-from small{display:block;font-size:12.5px;color:#6a7099}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#5b8cff;color:#fff;font-weight:700;flex:none}
+.crm-meta{margin:0;display:grid;gap:4px}.crm-meta div{display:flex;gap:8px}.crm-meta dt{color:#6a7099;min-width:62px;font-size:13px}.crm-meta dd{margin:0;font-weight:600}
+.crm-msg{margin:0;line-height:1.55;color:#1d2142;padding:10px 12px;background:#fff;border:1px solid #e1e5f2;border-radius:8px;border-inline-start:3px solid #5b8cff}
+.att{justify-self:start;font-size:13px;padding:5px 10px;border-radius:8px;background:#e9ecf7;color:#3b4590}
+@media(max-width:600px){.tw{display:none}.tabs{gap:8px}.tab{padding:7px 12px}}
+@media(max-width:900px){.tq{grid-template-columns:1fr;padding:16px;gap:16px}}
+.score{font:800 44px var(--disp);color:var(--act);margin:0}
+#cname{font:500 16px var(--body);color:var(--fg);background:#060720;border:2px solid #2a2f6a;border-radius:14px;padding:12px 14px;min-width:0;width:220px}
+.cert{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:center}
+.cert label{display:grid;gap:6px;text-align:right}
 /* film */
 .film{display:grid;gap:18px}
 .film canvas{width:100%;aspect-ratio:16/8;border-radius:20px;background:#03041a;box-shadow:inset 6px 6px 18px var(--lo),inset -4px -4px 14px rgba(70,80,180,.22);display:block}
 .film .capt{min-height:3.3em;font-size:20px;font-weight:500;text-align:center;max-width:50ch;margin:auto}
 .bar{height:8px;border-radius:9px;background:var(--lo);overflow:hidden;flex:1;min-width:120px}
 .bar span{display:block;height:100%;width:0;background:var(--c)}
+.bar.seek{position:relative;height:28px;background:none;overflow:visible;cursor:pointer;touch-action:none;outline:none}
+.bar.seek::before{content:"";position:absolute;inset:10px 0;border-radius:9px;background:var(--lo)}
+.bar.seek span{position:absolute;top:10px;height:8px;inset-inline-start:0;border-radius:9px}
+.bar.seek i{position:absolute;top:50%;inset-inline-start:0;width:18px;height:18px;margin-inline-start:-9px;margin-top:-9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);transform:scale(.75);transition:transform .15s}
+.bar.seek:hover i,.bar.seek:focus-visible i,.bar.seek.drag i{transform:scale(1)}
+.bar.seek:focus-visible::before{box-shadow:0 0 0 2px var(--c)}
+.tm{font-variant-numeric:tabular-nums;min-width:7ch}
 /* practice */
 .opts{display:grid;gap:14px}
 .opt{font:400 17px/1.5 var(--body);text-align:right;color:var(--fg);background:var(--surf);border:2px solid transparent;border-radius:16px;padding:15px 20px;cursor:pointer;box-shadow:5px 5px 13px var(--lo),-3px -3px 10px var(--hi)}
@@ -91,6 +171,15 @@ select{font:500 17px var(--body);color:var(--fg);background:var(--surf);border:2
 .gate{justify-items:center;text-align:center}
 .checks{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;list-style:none;margin:0;padding:0;color:var(--mut)}
 .checks li::before{content:"○ "}.checks li.y{color:var(--l5)}.checks li.y::before{content:"✓ "}
+.tk{display:grid;gap:16px;scroll-margin-top:90px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{font:500 15px var(--body);color:var(--mut);background:var(--surf);border:2px solid transparent;border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:4px 4px 10px var(--lo),-3px -3px 8px var(--hi)}
+.tab[aria-selected=true]{color:var(--fg);border-color:var(--act);box-shadow:inset 3px 3px 8px var(--lo),inset -2px -2px 6px var(--hi)}
+.tab .st::before{content:"○ "}
+.tab.y .st::before{content:"✓ ";color:var(--l5)}
+.tcount{margin:0}
+.tnav{justify-content:space-between}
+.tnav #tnext{margin-inline-start:auto}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:620px}
 th,td{text-align:right;padding:16px 18px;vertical-align:top;border-bottom:1px solid #262b62}
@@ -143,8 +232,42 @@ let S={max:0,done:{}};
 try{const s=JSON.parse(localStorage.getItem('bts2'));if(s&&s.done)S=s}catch(e){}
 const save=()=>{try{localStorage.setItem('bts2',JSON.stringify(S))}catch(e){}};
 const NEED={basics:['bsteps','qb'],send:['film-send'],layer7:['film-7','g7','q7'],layer6:['film-6','g6','q6'],layer5:['film-5','g5','q5'],compare:['gc'],tickets:['t1','t2','t3','t4','t5']};
-const LBL={bsteps:'חמשת היסודות',qb:'שאלה','film-send':'צפייה בפירוק המסך','film-7':'סרטון','film-6':'סרטון','film-5':'סרטון',g7:'משחק',g6:'משחק',g5:'משחק',q7:'שאלה',q6:'שאלה',q5:'שאלה',gc:'התאמה מלאה',t1:'פנייה 1',t2:'פנייה 2',t3:'פנייה 3',t4:'פנייה 4',t5:'פנייה 5'};
+const LBL={bsteps:'חמשת היסודות',qb:'שאלה','film-send':'צפייה בפירוק המסך','film-7':'סרטון','film-6':'סרטון','film-5':'סרטון',g7:'תרגול',g6:'תרגול',g5:'תרגול',q7:'שאלה',q6:'שאלה',q5:'שאלה',gc:'התאמה מלאה',t1:'פנייה 1',t2:'פנייה 2',t3:'פנייה 3',t4:'פנייה 4',t5:'פנייה 5'};
 let cur=0,loops=[];
+/* ---------- score & prizes: 3 layers + tickets, 25 points each ---------- */
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>DL=d,()=>{})}catch(e){}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const uname=()=>esc((S.name||'').trim());
+const PART={layer7:{items:['g7','q7'],n:7,t:'הדלפק',d:'שכבה 7: תרגול ושאלה'},layer6:{items:['g6','q6'],n:6,t:'הפריזמה',d:'שכבה 6: תרגול ושאלה'},layer5:{items:['g5','q5'],n:5,t:'הגשר',d:'שכבה 5: תרגול ושאלה'},tickets:{items:['t1','t2','t3','t4','t5'],n:0,t:'הצטיינות במוקד',d:'5 פניות במוקד'}};
+const PK=['layer7','layer6','layer5','tickets'],MAXP={g7:15,g6:15,g5:15,q7:10,q6:10,q5:10,t1:5,t2:5,t3:5,t4:5,t5:5},MISS={};
+const miss=id=>{MISS[id]=(MISS[id]||0)+1};
+const gamePts=(id,showed)=>showed?5:Math.max(5,15-4*(MISS[id]||0));
+const partDone=k=>PART[k].items.every(x=>S.done[x]);
+const partPts=k=>PART[k].items.reduce((a,x)=>a+(S.pts&&S.pts[x]!=null?S.pts[x]:S.done[x]?MAXP[x]:0),0);
+const total=()=>PK.reduce((a,k)=>a+(partDone(k)?partPts(k):0),0);
+function award(id,pts){if(MAXP[id]==null)return;S.pts=S.pts||{};if(S.pts[id]!=null)return;S.pts[id]=pts;S.badges=S.badges||{};const k=PK.find(k=>PART[k].items.includes(id));let got=null;if(k&&partDone(k)&&!S.badges[k]){S.badges[k]=1;got=k}save();paintRail();if(got)setTimeout(()=>{const el=$(`#rail [data-b="${got}"]`);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}Snd.play('unlock');const nm=uname();toast(`${nm?nm+', ':''}הפרס ״${PART[got].t}״ נאסף! ${partPts(got)} מתוך 25 נקודות.`)},900)}
+function score(id,p){const tier={3:0,2:1,1:2}[p],tb=/^t\d$/.test(id)?[5,3,1]:/^q[765]$/.test(id)?[10,6,3]:null;if(tb)award(id,tb[tier])}
+const face=k=>PART[k].n||'★';
+const mini=(k,tip=true)=>{const b=PART[k],on=!!(S.badges||{})[k]&&partDone(k),pts=partPts(k);return`<div class="mc${on?' on':''}${b.n?'':' star'}" data-b="${k}" style="--c:${COL[b.n]}" ${tip?'tabindex="0"':''} role="img" aria-label="${b.t}: ${on?pts+' מתוך 25':'עוד לא נאסף'}"><span class="mcf" aria-hidden="true">${face(k)}</span>${on&&tip?`<span class="mcs" aria-hidden="true">${pts}</span>`:''}${tip?`<span class="tip" aria-hidden="true"><b>${b.t}</b>${b.d}. ${on?`<strong>${pts} מתוך 25</strong>`:'<em>עד 25 נקודות. עוד לא נאסף</em>'}</span>`:''}</div>`};
+const badgeHTML=k=>{const b=PART[k],on=!!(S.badges||{})[k]&&partDone(k);return`<div class="badge${on?' on':''}">${mini(k,false)}<b>${b.t}</b><small>${on?partPts(k)+' מתוך 25':'עוד לא נאסף'}</small></div>`};
+const RAILP=['layer7','layer6','layer5','compare','tickets'];
+function railInit(){if($('#rail'))return;document.body.insertAdjacentHTML('beforeend',`<aside id="rail" class="rail" aria-label="פרסים וניקוד" hidden><button class="rq" id="rq" aria-expanded="false" aria-controls="rhelp" aria-label="איך אוספים פרסים?">?</button><div class="rscore"><span dir="ltr"><b></b><small>/100</small></span></div><div class="rcards"></div>
+<div class="rhelp" id="rhelp" role="dialog" aria-labelledby="rhelp-h" hidden><h3 id="rhelp-h">איך אוספים פרסים?</h3><p>יש 4 פרסים, ובכל אחד עד <b>25</b> נקודות, יחד <b>100</b>. כל שכבה נותנת קלף משלה על התרגול והשאלה, והפניות במוקד נותנות את פרס ההצטיינות במוקד.</p><p>תשובה נכונה בניסיון הראשון שווה הכי הרבה. כל ניסיון נוסף מוריד קצת, וגם אחרי הצגת התשובה מקבלים נקודות.</p><ul>${PK.map(k=>`<li>${mini(k,false).replace('class="mc','class="mc show')}<div><b>${PART[k].t}</b><span>${PART[k].d}</span></div></li>`).join('')}</ul><button class="btn soft" id="rhx">הבנתי</button></div></aside>`);
+(()=>{const hp=$('#rhelp'),rq=$('#rq'),help=o=>{hp.hidden=!o;rq.setAttribute('aria-expanded',o);if(o)$('#rhx').focus();else rq.focus()};rq.onclick=e=>{e.stopPropagation();help(hp.hidden)};$('#rhx').onclick=()=>help(false);hp.onkeydown=e=>{if(e.key==='Escape')help(false)};document.addEventListener('click',e=>{if(!hp.hidden&&!e.target.closest('#rail'))help(false)})})()}
+function paintRail(){railInit();const R=$('#rail'),k=PAGES[cur]&&PAGES[cur][0],on=RAILP.includes(k);R.hidden=!on;document.body.classList.toggle('has-rail',on);if(!on){$('#rhelp').hidden=true;return}$('.rscore b',R).textContent=total();$('.rscore',R).setAttribute('aria-label',`ניקוד ${total()} מתוך 100`);const C=$('.rcards',R),pop=[...C.querySelectorAll('.pop')].map(x=>x.dataset.b);C.innerHTML=PK.map(x=>mini(x)).join('');pop.forEach(b=>{const el=$(`[data-b="${b}"]`,C);if(el)el.classList.add('pop')})}
+async function certificate(name){await document.fonts.ready;const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#04051a';x.fillRect(0,0,W,H);for(let i=0;i<140;i++){x.fillStyle=`rgba(150,170,255,${Math.random()*.35})`;x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*2+.5,0,7);x.fill()}
+ x.strokeStyle='rgba(120,130,255,.35)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);x.textAlign='center';
+ const g=x.createLinearGradient(W/2-330,0,W/2+330,0);g.addColorStop(0,'#5b8cff');g.addColorStop(.5,'#a974ff');g.addColorStop(1,'#5fe0c4');
+ x.fillStyle='#eef0ff';x.font='600 46px Unbounded, sans-serif';x.fillText('BEHIND THE',W/2,140);x.fillStyle=g;x.font='800 96px Unbounded, sans-serif';x.fillText('SCREEN',W/2,240);
+ x.direction='rtl';x.fillStyle='#eef0ff';x.font='700 60px Rubik, sans-serif';x.fillText('תעודת סיום',W/2,350);
+ let y=430;if(name){x.fillStyle='#ff9d42';x.font='800 58px Rubik, sans-serif';x.fillText(name,W/2,y);y+=66}
+ x.fillStyle='#c4c8f0';x.font='400 34px Rubik, sans-serif';x.fillText('המסע בשכבות 7, 6 ו־5 של מודל OSI הושלם',W/2,y);x.fillStyle='#ff9d42';x.font='800 40px Rubik, sans-serif';x.fillText(`ציון: ${total()} מתוך 100`,W/2,y+58);
+ PK.forEach((k,i)=>{const b=PART[k],on=(S.badges||{})[k]&&partDone(k),cx=W/2+(1.5-i)*270,cy=760,w=104,h=146;x.globalAlpha=on?1:.3;x.fillStyle='#10133a';x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,16);x.fill();x.strokeStyle=COL[b.n];x.lineWidth=4;x.stroke();
+  x.fillStyle=COL[b.n];x.font='800 54px Unbounded, sans-serif';x.textBaseline='middle';x.fillText(String(face(k)),cx,cy+2);x.textBaseline='alphabetic';
+  x.fillStyle='#eef0ff';x.font='700 28px Rubik, sans-serif';x.fillText(b.t,cx,cy+h/2+40);if(on){x.fillStyle='#9aa0d4';x.font='400 24px Rubik, sans-serif';x.fillText(`${partPts(k)} / 25`,cx,cy+h/2+74)}x.globalAlpha=1});
+ x.fillStyle='#8a90c4';x.font='400 24px Rubik, sans-serif';x.fillText(new Date().toLocaleDateString('he-IL'),W/2,H-62);
+ c.toBlob(async bl=>{const fn='behind-the-screen-certificate.png';if(DL){try{await DL.save({filename:fn,data:bl})}catch(e){if(!e||e.code!=='declined')toast('לא ניתן לשמור את התעודה כאן.')}return}const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}
 function finish(k){if(!S.done[k]){S.done[k]=1;save();Snd.play('ok')}paintGate()}
 /* ---------- content ---------- */
 const ICON={7:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="62" rx="9"/><path d="M8 34h84M50 88V50M36 62l14-13 14 13"/></svg>',
@@ -174,6 +297,19 @@ const L={
 const M={
 g7:{opts:['DNS','HTTP','SMTP'],rows:[['מציאת הכתובת של שרת הפניות לפי שמו',0,'DNS מברר כתובת לפי שם.'],['שליחת הפנייה ממערכת בדפדפן אל השרת',1,'HTTP מגדיר בקשות ותשובות בין לקוח לשרת.'],['שליחת הודעת דואר',2,'SMTP משמש לשליחה ולהעברה של דואר.']],hint:['DNS עונה על השאלה איפה השרת נמצא.','HTTP עוסק בבקשות ובתשובות, למשל במערכת בדפדפן.','SMTP קשור לדואר אלקטרוני.'],win:'שלושת הפרוטוקולים במקומם. הבקשה יכולה לצאת לדרך.'},
 gc:{opts:['5 — שיחה','6 — ייצוג','7 — יישום'],rows:[['שני יישומים מסיימים בצורה מסודרת את השיחה ביניהם.',0,'הקמה, ניהול וסיום של שיחה הם תפקידי שכבת השיחה.'],['הצד המקבל מפרש את נתוני הטקסט לפי קידוד מוסכם.',1,'קידוד מגדיר כיצד הנתונים מייצגים תווים. זהו תפקיד של שכבת הייצוג.'],['דפדפן שולח בקשת HTTP לקבלת דף מהשרת.',2,'HTTP מספק כללים לבקשת משאבים ולקבלת תשובות.']],hint:['שכבה 5 מנהלת את השיחה מההתחלה ועד הסוף.','שכבה 6 עוסקת בצורת הנתונים ובפירושם.','שכבה 7 מספקת שירותי תקשורת ליישומים.'],win:'כל ההתאמות נכונות. ההבדל הוא בתפקיד: ניהול השיחה, ייצוג המידע או שירות התקשורת.'}};
+const CRM=[{id:'HD-24817',who:'מיכל ל.',dep:'מכירות',ch:'צ׳אט',at:'08:42',pr:0,sub:'לא מצליחה להיכנס למערכת ההזמנות'},
+{id:'HD-24822',who:'אורי ש.',dep:'הנהלת חשבונות',ch:'טלפון',at:'10:15',pr:0,sub:'הכניסה פגה אחרי הפסקה'},
+{id:'HD-24830',who:'יוסי ד.',dep:'תפעול',ch:'מייל',at:'11:03',pr:1,sub:'שליחת קובץ גדול נקטעת'},
+{id:'HD-24836',who:'רונית א.',dep:'רכש',ch:'מייל',at:'12:20',pr:1,sub:'שמות לקוחות בדוח לא קריאים',att:'דוח_ספקים.csv'},
+{id:'HD-24841',who:'דני ק.',dep:'שירות לקוחות',ch:'צ׳אט',at:'13:05',pr:2,sub:'שגיאה בכל שליחת דואר'}];
+const PR=['עדיפות רגילה','עדיפות גבוהה','דחוף'];
+function ticketHTML(i){const q=T[i],m=CRM[i],id='t'+(i+1),nm=uname();return`<section class="tq" data-quiz="${id}" style="--c:${COL[q.n]}">
+<article class="crm" aria-label="פנייה ${m.id}"><div class="crm-win"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><span>מערכת פניות · תור המוקד</span></div>
+<div class="crm-top"><span class="crm-id" dir="ltr">#${m.id}</span><span class="pill st">פתוחה</span><span class="pill pr p${m.pr}">${PR[m.pr]}</span></div>
+<div class="crm-body"><div class="crm-from"><span class="av" aria-hidden="true">${m.who[0]}</span><div><b>${m.who}</b><small>${m.dep} · ${m.ch} · ${m.at}</small></div></div>
+<dl class="crm-meta"><div><dt>נושא</dt><dd>${m.sub}</dd></div>${nm?`<div><dt>הוקצתה ל</dt><dd>${nm}</dd></div>`:''}</dl>
+<p class="crm-msg">${q.s}</p>${m.att?`<span class="att">📎 ${m.att}</span>`:''}</div></article>
+<div class="tq-side"><h3 id="${id}-h">${q.q}</h3><div class="opts" role="radiogroup" aria-labelledby="${id}-h">${q.o.map((o,j)=>`<button class="opt" role="radio" aria-checked="false" data-i="${j}">${o[0]}</button>`).join('')}</div><div role="status" class="out"></div><div class="row"><button class="btn soft" data-check disabled>בדיקת תשובה</button><button class="btn soft" data-show hidden>הצגת תשובה והסבר</button></div></div></section>`}
 const T=[
 {n:0,s:'היי, אני לא מצליחה להיכנס למערכת ההזמנות. תוכלו לעזור?',q:'מה כדאי לשאול תחילה?',a:0,o:[['״מה קורה בזמן הניסיון להיכנס, ומה נוסח ההודעה?״','התיאור וההודעה יבהירו באיזה שלב הפעולה נעצרה. עדיין אין מספיק מידע כדי להסיק מה הסיבה.'],['״ניסית להתקין מחדש את הדפדפן?״','התקנה מחדש היא פעולה לפני בירור. עדיין לא ידוע אם הדפדפן קשור לפנייה.'],['״אפשר לבדוק אם התקלה בשכבה 5?״','זיהוי שכבה אינו תפקיד המשתמשים. עדיף לשאול מה רואים ומה עשו.']]},
 {n:5,s:'בבוקר נכנסתי ועבדתי כרגיל. אחרי הפסקה חזרתי והופיעה הודעה שהכניסה פגה.',q:'איזה צמד מברר את רצף השימוש?',a:1,o:[['״באיזה קידוד נפתח הדף?״ כדי לברר מדוע הכניסה פגה.','קידוד קשור לפירוש תווים. לא תואר כאן שיבוש תווים.'],['״אחרי כמה זמן ללא שימוש זה קרה, והאם כניסה מחדש מאפשרת להמשיך?״ כדי לברר את תנאי ההפסקה והחידוש.','התשובה מוסיפה מידע על רצף השימוש. ייתכן שמדובר במדיניות תקינה, ואין כאן הוכחה לתקלה בשכבה 5.'],['״אפשר לאשר ששכבה 5 התקלקלה?״ כדי לסיים את האבחון.','אין עדיין בסיס לאבחנה. עדיף לבקש עובדות על השימוש.']]},
@@ -286,38 +422,46 @@ const FILM={
  if(i===2){const cut=p>.28&&p<.55;line(1,cut);const sx=lerp(a,b,.55);c.fillStyle=COL[0];c.beginPath();c.arc(sx,y,10,0,7);c.fill();txt(c,'נקודת סנכרון',sx,y+38,16,COL[0]);const u=p<.28?p/.28*.7:p<.55?.7:lerp(.55,1,seg(p,.55,.95));if(!cut)chunk(u,2);else txt(c,'הפרעה',w/2,y-50,22,'#ffb3a1')}
  if(i===3){line(1-ease(seg(p,.25,.8)));if(p>.75)txt(c,'השיחה הסתיימה',w/2,y-46,22,k)}}};
 /* narrated films: the voice is the clock; add an entry per layer once its recording exists */
-const VOICE={6:{src:'audio/layer6.mp4',total:25.96,starts:[0,7,13.2,18.75],cues:[[0,'התמונה בנויה מפיקסלים.'],[2.2,'אלה נקודות צבע קטנות.'],[4.1,'המחשב שומר כל נקודה כמספרים.'],[7,'עכשיו מגיעה הדחיסה.'],[8.9,'היא מקטינה את נפח הנתונים. כך יש פחות מידע להעביר.'],[13.2,'הצפנה עושה משהו אחר.'],[14.9,'היא מגינה על התוכן.'],[16.5,'בלי מפתח, אי אפשר לקרוא אותו.'],[18.75,'ובצד השני?'],[19.85,'הכול קורה בסדר הפוך: פענוח, פריסה ופירוש.'],[24.1,'והתמונה מוצגת.']]}};
-function film(n){const el=$('#film'),cv=$('canvas',el),cp=$('.capt',el),bar=$('.bar span',el),bt=$('#play'),V=VOICE[n],ST=V?V.starts:[0,7,14,21],TOT=V?V.total:28,CU=V?V.cues:ST.map((x,i)=>[x,L[n].film[i]]);let t=0,run=false,last=0,live=true,scene=-1,au=null,useAu=false;
- if(V){au=new Audio(V.src);au.preload='auto';au.onended=()=>{if(useAu)end()};au.onerror=()=>{useAu=false}}
- const end=()=>{if(!run)return;run=false;t=TOT;bt.textContent='צפייה חוזרת';Snd.duck(false);finish('film-'+n)};
+const VOICE={7:{src:'audio/layer7.mp4',total:26.31,starts:[0,6.9,15.4,20.9],cues:[[0,'שולחים פנייה עם צילום מסך.'],[2.3,'לוחצים על שליחה.'],[3.9,'מכאן, שכבת היישום מתחילה לעבוד.'],[6.9,'אבל לאן שולחים?'],[8.8,'DNS מתרגם את שם השרת לכתובת.'],[12,'בלי זה, הבקשה לא יודעת לאן ללכת.'],[15.4,'עכשיו הבקשה יוצאת.'],[17.1,'היא כתובה לפי כללים מוסכמים: פרוטוקול HTTP.'],[20.9,'והשרת עונה.'],[22.4,'גם הודעת שגיאה היא תשובה.'],[24.3,'היא אומרת לנו מה השתבש.']]},
+5:{src:'audio/layer5.mp4',total:22.95,starts:[0,4.1,9.2,17.2],cues:[[0,'שכבת השיחה פותחת מסגרת.'],[2.15,'שני יישומים מתחילים לדבר.'],[4.1,'לאורך השיחה, היא מתאמת את חילופי המידע.'],[7.3,'מי מדבר, ומתי.'],[9.2,'ואם יש הפרעה?'],[10.6,'נקודת סנכרון יכולה לעזור.'],[12.8,'ממשיכים מאותה נקודה, ולא מההתחלה.'],[15.35,'אם המערכת תומכת בכך.'],[17.2,'ובסוף, השיחה נסגרת בצורה מסודרת.'],[20.8,'שני הצדדים יודעים שהיא הסתיימה.']]},
+6:{src:'audio/layer6.mp4',total:25.96,starts:[0,7,13.2,18.75],cues:[[0,'התמונה בנויה מפיקסלים.'],[2.2,'אלה נקודות צבע קטנות.'],[4.1,'המחשב שומר כל נקודה כמספרים.'],[7,'עכשיו מגיעה הדחיסה.'],[8.9,'היא מקטינה את נפח הנתונים. כך יש פחות מידע להעביר.'],[13.2,'הצפנה עושה משהו אחר.'],[14.9,'היא מגינה על התוכן.'],[16.5,'בלי מפתח, אי אפשר לקרוא אותו.'],[18.75,'ובצד השני?'],[19.85,'הכול קורה בסדר הפוך: פענוח, פריסה ופירוש.'],[24.1,'והתמונה מוצגת.']]}};
+function film(n){const el=$('#film'),cv=$('canvas',el),cp=$('.capt',el),bar=$('.bar span',el),bt=$('#play'),V=VOICE[n],ST=V?V.starts:[0,7,14,21],TOT=V?V.total:28,CU=V?V.cues:ST.map((x,i)=>[x,L[n].film[i]]);let t=0,run=false,last=0,live=true,scene=-1,au=null,useAu=false,url='',drag=false;const sk=$('.seek',el),tm=$('.tm',el),seen=new Set(),fmt=x=>(x/60|0)+':'+String(Math.floor(x%60)).padStart(2,'0');
+ if(V){au=new Audio();au.preload='auto';fetch(V.src).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>{url=URL.createObjectURL(b);au.src=url;if(run&&useAu){au.currentTime=t;au.play().catch(()=>{})}}).catch(()=>{au.src=V.src;if(run&&useAu)au.play().catch(()=>{useAu=false;last=performance.now()})});au.onended=()=>{if(useAu)end()};au.onerror=()=>{useAu=false}}
+ const end=()=>{if(!run)return;run=false;t=TOT;bt.textContent='צפייה חוזרת';Snd.duck(false);if(seen.size>=Math.floor(TOT*.85)||S.done['film-'+n])finish('film-'+n);else toast('כדי להמשיך, יש לצפות ברוב הסרטון ולא רק לדלג לסוף.')};
  const stop=()=>{run=false;if(au)au.pause();Snd.duck(false);bt.textContent='המשך צפייה'};
- const draw=()=>{const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);let i=0;while(i<3&&t>=ST[i+1])i++;const e=i<3?ST[i+1]:TOT;FILM[n](c,w,h,i,clamp((t-ST[i])/(e-ST[i])));bar.style.width=t/TOT*100+'%';let k=0;while(k<CU.length-1&&t>=CU[k+1][0])k++;if(cp.dataset.i!=k){cp.dataset.i=k;cp.textContent=CU[k][1]}if(i!==scene){scene=i;if(run&&!V)Snd.play('scene')}};
- const tick=now=>{if(!live)return;if(run){if(useAu&&au){t=Math.min(TOT,au.currentTime);au.muted=!Snd.state().on}else{t=Math.min(TOT,t+Math.min(1,(now-last)/1000));if(t>=TOT)end()}}last=now;draw();requestAnimationFrame(tick)};
- bt.onclick=()=>{if(run){stop();return}if(t>=TOT){t=0;scene=-1}run=true;last=performance.now();bt.textContent='השהיה';if(au){useAu=true;au.muted=!Snd.state().on;Snd.duck(true);au.play().catch(()=>{useAu=false;last=performance.now()})}};
+ const draw=()=>{const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);let i=0;while(i<3&&t>=ST[i+1])i++;const e=i<3?ST[i+1]:TOT;FILM[n](c,w,h,i,clamp((t-ST[i])/(e-ST[i])));bar.style.width=t/TOT*100+'%';$('i',sk).style.insetInlineStart=t/TOT*100+'%';sk.setAttribute('aria-valuenow',Math.round(t));sk.setAttribute('aria-valuetext',fmt(t)+' מתוך '+fmt(Math.round(TOT)));tm.textContent=fmt(t>=TOT?Math.round(TOT):t)+' / '+fmt(Math.round(TOT));let k=0;while(k<CU.length-1&&t>=CU[k+1][0])k++;if(cp.dataset.i!=k){cp.dataset.i=k;cp.textContent=CU[k][1]}if(i!==scene){scene=i;if(run&&!V)Snd.play('scene')}};
+ const tick=now=>{if(!live)return;if(run){if(!drag)seen.add(t|0);if(useAu&&au){if(!drag)t=Math.min(TOT,au.currentTime);au.muted=!Snd.state().on}else{t=Math.min(TOT,t+Math.min(1,(now-last)/1000));if(t>=TOT)end()}}last=now;draw();requestAnimationFrame(tick)};
+ bt.onclick=()=>{if(run){stop();return}if(t>=TOT){t=0;scene=-1}run=true;last=performance.now();bt.textContent='השהיה';if(au){useAu=true;au.muted=!Snd.state().on;Snd.duck(true);if(au.src){if(Math.abs(au.currentTime-t)>.3)au.currentTime=t;au.play().catch(()=>{useAu=false;last=performance.now()})}}};
+ const seekTo=x=>{t=clamp(x)*TOT;if(au&&au.src){try{au.currentTime=Math.min(t,TOT-.05)}catch(e){}}if(!run)bt.textContent=t>=TOT?'צפייה חוזרת':t>0?'המשך צפייה':'צפייה בסרטון';let i=0;while(i<3&&t>=ST[i+1])i++;scene=i};
+ const frac=e=>{const b=sk.getBoundingClientRect();return getComputedStyle(sk).direction==='rtl'?(b.right-e.clientX)/b.width:(e.clientX-b.left)/b.width};
+ sk.onpointerdown=e=>{drag=true;sk.classList.add('drag');sk.setPointerCapture(e.pointerId);seekTo(frac(e))};
+ sk.onpointermove=e=>{if(drag)seekTo(frac(e))};
+ sk.onpointerup=sk.onpointercancel=e=>{if(!drag)return;drag=false;sk.classList.remove('drag');seekTo(frac(e))};
+ sk.onkeydown=e=>{const rtl=getComputedStyle(sk).direction==='rtl',k=e.key,d={ArrowLeft:rtl?5:-5,ArrowRight:rtl?-5:5,ArrowUp:5,ArrowDown:-5}[k];if(d!==undefined){seekTo((t+d)/TOT);e.preventDefault()}else if(k==='Home'){seekTo(0);e.preventDefault()}else if(k==='End'){seekTo(1);e.preventDefault()}};
  const hid=()=>{if(document.hidden&&run)stop()};document.addEventListener('visibilitychange',hid);
- loops.push(()=>{live=false;run=false;if(au)au.pause();Snd.duck(false);document.removeEventListener('visibilitychange',hid)});requestAnimationFrame(tick)}
+ loops.push(()=>{live=false;run=false;if(au)au.pause();if(url)URL.revokeObjectURL(url);Snd.duck(false);document.removeEventListener('visibilitychange',hid)});requestAnimationFrame(tick)}
 /* ---------- practice components ---------- */
 const PRAISE=['מדויק.','בדיוק כך.','הבחנה יפה.','נכון מאוד.'],NUDGE=['עוד לא, אבל הכיוון נבנה.','כמעט. כדאי להסתכל שוב.','טעות שימושית. הנה רמז.'];
 
 const fb=(ok,x)=>{if(!ok)Snd.play('no');return `<div class="fb ${ok?'ok':'no'}"><strong>${ok?'✓ '+pick(PRAISE):'↻ '+pick(NUDGE)}</strong>${x}</div>`};
-function quizHTML(id,q){return`<section class="panel" data-quiz="${id}" ${q.n?`style="--c:${COL[q.n]}"`:''}>${q.s?`<blockquote>״${q.s}״</blockquote>`:`<h2>שאלה קצרה</h2><p class="mut">${q.c}</p>`}<h3 id="${id}-h">${q.q}</h3><div class="opts" role="radiogroup" aria-labelledby="${id}-h">${q.o.map((o,i)=>`<button class="opt" role="radio" aria-checked="false" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="row"><button class="btn soft" data-check disabled>בדיקת תשובה</button><button class="btn soft" data-show hidden>הצגת תשובה והסבר</button></div><div role="status" class="out"></div></section>`}
-function quiz(id,q){const r=$(`[data-quiz="${id}"]`),O=$$('.opt',r),ck=$('[data-check]',r),sh=$('[data-show]',r),out=$('.out',r);let s=-1;
- const win=i=>{out.innerHTML=fb(true,q.o[i][1]);O.forEach((o,j)=>{o.disabled=true;o.setAttribute('aria-checked',j===i)});ck.hidden=sh.hidden=true;finish(id)};
+function quizHTML(id,q){return`<section class="panel" data-quiz="${id}" ${q.n?`style="--c:${COL[q.n]}"`:''}>${q.s?`<div class="qmsg"><small>פנייה נכנסת</small><blockquote>״${q.s}״</blockquote></div>`:`<h2>שאלה קצרה</h2><p class="mut">${q.c}</p>`}<h3 id="${id}-h">${q.q}</h3><div class="opts" role="radiogroup" aria-labelledby="${id}-h">${q.o.map((o,i)=>`<button class="opt" role="radio" aria-checked="false" data-i="${i}">${o[0]}</button>`).join('')}</div><div class="row"><button class="btn soft" data-check disabled>בדיקת תשובה</button><button class="btn soft" data-show hidden>הצגת תשובה והסבר</button></div><div role="status" class="out"></div></section>`}
+function quiz(id,q){const r=$(`[data-quiz="${id}"]`),O=$$('.opt',r),ck=$('[data-check]',r),sh=$('[data-show]',r),out=$('.out',r);let s=-1,miss=0;
+ const win=(i,p)=>{out.innerHTML=fb(true,q.o[i][1]);O.forEach((o,j)=>{o.disabled=true;o.setAttribute('aria-checked',j===i)});ck.hidden=sh.hidden=true;finish(id);if(p)score(id,p)};
  O.forEach((o,i)=>o.onclick=()=>{s=i;O.forEach((x,j)=>x.setAttribute('aria-checked',j===i));ck.disabled=false;out.innerHTML=''});
- ck.onclick=()=>{if(s===q.a)win(s);else{out.innerHTML=fb(false,q.o[s][1]);sh.hidden=false}};sh.onclick=()=>{win(q.a);out.innerHTML=`<div class="fb ok"><strong>התשובה המתאימה</strong>${q.o[q.a][1]}</div>`};if(S.done[id])win(q.a)}
+ ck.onclick=()=>{if(s===q.a)win(s,miss?(miss>1?1:2):3);else{miss++;out.innerHTML=fb(false,q.o[s][1]);sh.hidden=false}};sh.onclick=()=>{win(q.a,1);out.innerHTML=`<div class="fb ok"><strong>התשובה המתאימה</strong>${q.o[q.a][1]}</div>`};if(S.done[id])win(q.a)}
 function matchHTML(id){const m=M[id];return`<div class="opts" data-match="${id}">${m.rows.map((r,i)=>`<div class="mrow"><label for="${id}${i}">${r[0]}</label><select id="${id}${i}"><option value="">בחירה</option>${m.opts.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select><div class="slot" role="status" style="grid-column:1/-1"></div></div>`).join('')}<div class="row"><button class="btn soft" data-check disabled>בדיקת התאמות</button><button class="btn soft" data-show hidden>הצגת ההתאמה הנכונה</button></div><div class="out" role="status"></div></div>`}
-function match(id){const m=M[id],r=$(`[data-match="${id}"]`),E=$$('select',r),SL=$$('.slot',r),ck=$('[data-check]',r),sh=$('[data-show]',r);
- const go=()=>{let all=true;E.forEach((e,i)=>{const ok=+e.value===m.rows[i][1];if(ok)e.disabled=true;else all=false;SL[i].innerHTML=fb(ok,ok?m.rows[i][2]:m.hint[m.rows[i][1]])});if(all){$('.out',r).innerHTML=`<div class="fb ok"><strong>${m.win}</strong></div>`;ck.hidden=sh.hidden=true;finish(id)}else sh.hidden=false};
- E.forEach((e,i)=>e.onchange=()=>{SL[i].innerHTML='';ck.disabled=E.some(x=>x.value==='')});ck.onclick=go;sh.onclick=()=>{E.forEach((e,i)=>e.value=m.rows[i][1]);go()};if(S.done[id])sh.onclick()}
+function match(id){const m=M[id],r=$(`[data-match="${id}"]`),E=$$('select',r),SL=$$('.slot',r),ck=$('[data-check]',r),sh=$('[data-show]',r);let showed=false,restore=false;
+ const go=()=>{let all=true;E.forEach((e,i)=>{const ok=+e.value===m.rows[i][1];if(ok)e.disabled=true;else{all=false;if(e.value!=='')miss(id)}SL[i].innerHTML=fb(ok,ok?m.rows[i][2]:m.hint[m.rows[i][1]])});if(all){$('.out',r).innerHTML=`<div class="fb ok"><strong>${m.win}</strong></div>`;ck.hidden=sh.hidden=true;finish(id);if(!restore)award(id,gamePts(id,showed))}else sh.hidden=false};
+ E.forEach((e,i)=>e.onchange=()=>{SL[i].innerHTML='';ck.disabled=E.some(x=>x.value==='')});ck.onclick=go;sh.onclick=()=>{showed=true;E.forEach((e,i)=>e.value=m.rows[i][1]);go()};if(S.done[id]){restore=true;sh.onclick()}}
 const NAMES='נועה לוי · 1042 · עידו כהן · 2210',BYTES=new TextEncoder().encode(NAMES),ENC=[['windows-1252','Windows-1252'],['windows-1255','Windows-1255'],['utf-8','UTF-8']];
 const g6HTML=`<p class="mut">הקובץ נוצר ב־UTF-8 ונפתח בקידוד אחר. יש למצוא את קידוד הקריאה שמחזיר את השמות.</p><div class="sample" id="smp" dir="auto"></div><div class="row">${ENC.map((e,i)=>`<button class="opt" data-enc="${i}" aria-pressed="${i===0}" dir="ltr">${e[1]}</button>`).join('')}</div><div class="out" id="g6o" role="status"></div>`;
 function g6(){const B=$$('[data-enc]');const set=i=>{B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#smp').textContent=new TextDecoder(ENC[i][0]).decode(BYTES)};set(S.done.g6?2:0);if(S.done.g6)$('#g6o').innerHTML=fb(true,'קידוד הקריאה תואם לקידוד היצירה.');
- B.forEach((b,i)=>b.onclick=()=>{set(i);if(i===2){$('#g6o').innerHTML=fb(true,'קידוד הקריאה תואם לקידוד היצירה, והשמות חזרו. הנתונים לא השתנו, רק הפירוש שלהם.');finish('g6')}else $('#g6o').innerHTML=fb(false,'אותם נתונים, פירוש אחר. המספרים נשארו תקינים והאותיות לא. כדאי להתאים לקידוד שבו הקובץ נוצר.')})}
+ B.forEach((b,i)=>b.onclick=()=>{set(i);if(i===2){$('#g6o').innerHTML=fb(true,'קידוד הקריאה תואם לקידוד היצירה, והשמות חזרו. הנתונים לא השתנו, רק הפירוש שלהם.');if(!S.done.g6){finish('g6');award('g6',gamePts('g6'))}}else{miss('g6');$('#g6o').innerHTML=fb(false,'אותם נתונים, פירוש אחר. המספרים נשארו תקינים והאותיות לא. כדאי להתאים לקידוד שבו הקובץ נוצר.')}})}
 const STEPS=['שני היישומים פותחים שיחה','חלקי צילום המסך עוברים בתיאום','החיבור נקטע וחוזר, והמערכת ממשיכה מנקודת סנכרון','השיחה נסגרת בצורה מסודרת'],MIX=[2,0,3,1];
 const g5HTML=`<p class="mut">המערכת בדוגמה תומכת בנקודות סנכרון. יש ללחוץ על השלבים לפי הסדר, מהראשון לאחרון.</p><div class="opts">${MIX.map(i=>`<button class="opt" data-st="${i}" aria-pressed="false">${STEPS[i]}</button>`).join('')}</div><div class="out" id="g5o" role="status"></div>`;
 function g5(){let k=0;const B=$$('[data-st]'),HT=['לפני שמחליפים מידע צריך לפתוח שיחה.','השיחה פתוחה. עכשיו המידע מתחיל לעבור.','באמצע ההעברה קרתה הפרעה.','נשאר רק לסגור.'];const on=b=>{b.setAttribute('aria-pressed',true);b.disabled=true;b.textContent=(+b.dataset.st+1)+'. '+STEPS[b.dataset.st]};
- const w=()=>{$('#g5o').innerHTML=fb(true,'הקמה, ניהול, חידוש וסיום. כך מתנהלת שיחה בין יישומים.');finish('g5')};
- B.forEach(b=>b.onclick=()=>{if(+b.dataset.st===k){on(b);k++;$('#g5o').innerHTML='';if(k===4)w()}else $('#g5o').innerHTML=fb(false,HT[k])});if(S.done.g5){B.forEach(on);w()}}
+ const w=rs=>{$('#g5o').innerHTML=fb(true,'הקמה, ניהול, חידוש וסיום. כך מתנהלת שיחה בין יישומים.');finish('g5');if(!rs)award('g5',gamePts('g5'))};
+ B.forEach(b=>b.onclick=()=>{if(+b.dataset.st===k){on(b);k++;$('#g5o').innerHTML='';if(k===4)w()}else{miss('g5');$('#g5o').innerHTML=fb(false,HT[k])}});if(S.done.g5){B.forEach(on);w(true)}}
 /* ---------- basics ---------- */
 const TOWER=[[7,'יישום','שירותי תקשורת ליישומים, למשל בקשת דף.'],[6,'ייצוג','צורת הנתונים: קידוד, דחיסה והצפנה.'],[5,'שיחה','הקמה, ניהול וסיום של שיחה בין יישומים.'],[4,'תעבורה','העברת נתונים בין התוכנות שבשני הקצוות.'],[3,'רשת','מציאת דרך בין רשתות שונות.'],[2,'קישור נתונים','העברה בין רכיבים סמוכים באותה רשת.'],[1,'פיזית','האותות עצמם: חשמל, אור או גלי רדיו.']];
 const QB={c:'אפשר להיעזר בהסברים שלמעלה.',q:'צילום מסך יוצא מהמחשב אל שרת הפניות. באיזה סדר עוברים על השכבות בצד השולח?',a:0,o:[['מלמעלה למטה: 7, 6, 5 והלאה עד 1.','בצד השולח יורדים מ־7 ל־1. בצד המקבל עולים מ־1 ל־7.'],['מלמטה למעלה: 1, 2, 3 והלאה עד 7.','זה הסדר בצד המקבל. השליחה מתחילה ביישום, ולכן בצד השולח מתחילים מ־7.'],['אין קשר בין השכבות, וכל אחת עובדת לבד.','כל שכבה מספקת שירות לשכבה שמעליה ונעזרת בזו שמתחתיה.']]};
@@ -343,13 +487,13 @@ const NEXT={basics:'יוצאים לדרך עם צילום המסך',send:'כני
 function layerPage(n){const d=L[n],g={7:matchHTML('g7'),6:g6HTML,5:g5HTML}[n];return{html:`
 <section class="hero"><div><h1 tabindex="-1"><span class="tint">${d.t}</span></h1><p class="mut" dir="ltr" style="text-align:right;font-family:var(--disp);font-size:14px">${d.en} Layer ${n}</p><p class="lead">${d.lead}</p></div>${card(n)}</section>
 <section class="panel"><h2>איפה אנחנו במסע?</h2><p class="lead">${d.trail}</p><dl class="terms">${d.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('')}</dl></section>
-<section class="panel film" id="film"><h2>מה קורה לצילום המסך כאן?</h2><canvas role="img" aria-label="אנימציית הסבר עם כתוביות"></canvas><p class="capt" aria-live="polite"></p><div class="row"><button class="btn" id="play">צפייה בסרטון</button><div class="bar"><span></span></div><span class="mut">${Math.round(VOICE[n]?VOICE[n].total:28)} שניות</span></div>${VOICE[n]?'<p class="mut">הקריינות נוצרה בבינה מלאכותית. הטקסט המלא מופיע ככתוביות.</p>':''}</section>
+<section class="panel film" id="film"><h2>מה קורה לצילום המסך כאן?</h2><canvas role="img" aria-label="אנימציית הסבר עם כתוביות"></canvas><p class="capt" aria-live="polite"></p><div class="row"><button class="btn" id="play">צפייה בסרטון</button><div class="bar seek" role="slider" tabindex="0" aria-label="מיקום בסרטון" aria-valuemin="0" aria-valuemax="${Math.round(VOICE[n]?VOICE[n].total:28)}" aria-valuenow="0"><span></span><i></i></div><span class="mut tm">0:00 / 0:${String(Math.round(VOICE[n]?VOICE[n].total:28)).padStart(2,"0")}</span></div>${VOICE[n]?'<p class="mut">הקריינות נוצרה בבינה מלאכותית. הטקסט המלא מופיע ככתוביות.</p>':''}</section>
 <section class="three">${d.roles.map(r=>`<div class="panel"><h2 class="tint">${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</section>
 <p class="lead">${d.note}</p>
 <section class="panel"><h2>איך זה נשמע במוקד?</h2><blockquote>״${d.tk[0]}״</blockquote><div><h3 class="tint">מה כדאי לשאול</h3><p>״${d.tk[1]}״</p></div><div><h3 class="tint">מה נלמד מהתשובה</h3><p>${d.tk[2]}</p></div></section>
 <section class="panel"><h2>${d.gt}</h2>${g}</section>${quizHTML('q'+n,d.q)}${gateHTML('layer'+n,NEXT['layer'+n])}`,init(){film(n);({7:()=>match('g7'),6:g6,5:g5})[n]();quiz('q'+n,d.q)}}}
 const VIEW={
-home:()=>({html:`<section class="panel home" style="background:none;box-shadow:none"><h1 class="logo" tabindex="-1"><span class="a">BEHIND THE</span><span class="b grad">SCREEN</span></h1><span class="mirror grad" aria-hidden="true">SCREEN</span><p class="lead">״אני לא מצליחה להיכנס למערכת.״ מה מסתתר מאחורי הפנייה?</p><button class="btn" id="go">${S.max>0?'המשך המסע':'כניסה לרשת'}</button><p class="mut">מסע בשכבות 7, 6 ו־5 של מודל OSI, כ־15 דקות</p></section>`,init(){$('#go').onclick=()=>{S.max=Math.max(1,S.max);save();go(Math.min(S.max,PAGES.length-1))}}}),
+home:()=>({html:`<section class="panel home" style="background:none;box-shadow:none"><h1 class="logo" tabindex="-1"><span class="a">BEHIND THE</span><span class="b grad">SCREEN</span></h1><span class="mirror grad" aria-hidden="true">SCREEN</span><p class="lead"><strong>״שלחתי ולא קיבלתי תשובה. זה תקוע אצלכם?״</strong><br>שומעים את זה כל יום. כשמבינים מה קורה מאחורי המסך, פותרים מהר יותר.</p>${S.max>0&&uname()?`<p class="hi">שלום ${uname()}, ממשיכים מאיפה שעצרנו?</p>`:''}<label class="nm" for="uname">איך לקרוא לך?<input id="uname" maxlength="24" autocomplete="given-name" placeholder="שם פרטי" value="${uname()}"></label><button class="btn" id="go">${S.max>0?'המשך המסע':'כניסה לרשת'}</button><p class="mut">מסע בשכבות 7, 6 ו־5 של מודל OSI, כ־15 דקות</p></section>`,init(){$('#uname').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#go').onclick=()=>{S.name=$('#uname').value.trim().slice(0,24);S.max=Math.max(1,S.max);save();go(Math.min(S.max,PAGES.length-1))}}}),
 basics:VIEWB,
 send:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">מה קורה <span class="tint">מאחורי המסך?</span></h1><p class="lead">מודל OSI מתאר תקשורת בשבע שכבות של תפקידים. נעקוב אחרי צילום מסך של תקלה בשלוש העליונות.</p></section>
 <section class="panel compose" id="comp"><h2>פנייה חדשה למוקד</h2><p>״מופיעה לי שגיאה במערכת. מצורף צילום מסך.״</p><canvas id="prev" width="480" height="320" role="img" aria-label="צילום מסך של הודעת שגיאה"></canvas><div class="row"><button class="btn" id="snd">שליחה</button></div></section>
@@ -363,10 +507,22 @@ layer7:()=>layerPage(7),layer6:()=>layerPage(6),layer5:()=>layerPage(5),
 compare:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">שלוש שכבות, <span class="tint">שלושה תפקידים</span></h1><p class="lead">התפקידים משתלבים באותה תוכנה. הם אינם שלושה צעדים שהמשתמשים מבצעים.</p></section><div class="cards">${[7,6,5].map(card).join('')}</div>
 <section class="panel tbl"><table><thead><tr><th></th><th style="color:${COL[7]}">7 · יישום</th><th style="color:${COL[6]}">6 · ייצוג</th><th style="color:${COL[5]}">5 · שיחה</th></tr></thead><tbody><tr><th>התפקיד</th><td>שירותי תקשורת ליישומים</td><td>צורת הנתונים ופירושם</td><td>הקמה, ניהול וסיום</td></tr><tr><th>השאלה</th><td>איזה שירות מבקשים?</td><td>איך המידע מיוצג?</td><td>איך השיחה מתנהלת?</td></tr><tr><th>דוגמה</th><td>בקשת דף ב־HTTP</td><td>קריאת טקסט ב־UTF-8</td><td>סיום מסודר של שיחה</td></tr></tbody></table></section>
 <section class="panel"><h2>איזה תפקיד מתואר?</h2>${matchHTML('gc')}</section>${gateHTML('compare',NEXT.compare)}`,init(){match('gc')}}),
-tickets:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">חמש פניות <span class="tint">מחכות במוקד</span></h1><p class="lead">יש לבחור שאלה שמוסיפה מידע, בלי לקבוע מראש מה התקלקל. אפשר לענות בכל סדר ולנסות שוב.</p></section>${T.map((t,i)=>quizHTML('t'+(i+1),t)).join('')}${gateHTML('tickets',NEXT.tickets)}`,init(){T.forEach((t,i)=>quiz('t'+(i+1),t))}}),
-finish:()=>({html:`<section style="display:grid;gap:18px;justify-items:center;text-align:center"><h1 tabindex="-1">המסע <span class="tint">הושלם</span></h1><p class="lead">מהיום, מאחורי כל פנייה יש שאלה טובה: איזה שירות, איזה ייצוג, איזו שיחה, ומה עדיין לא ידוע.</p></section><div class="cards">${[7,6,5].map(card).join('')}</div><section class="panel gate"><p>אפשר לחזור לכל שלב מהסרגל.</p><button class="btn soft" id="rst">התחלה מחדש</button></section>`,init(){Snd.play('finish');const b=$('#rst');b.onclick=()=>{if(!b.dataset.y){b.dataset.y=1;b.textContent='למחוק את ההתקדמות? לחיצה נוספת לאישור';return}S={max:0,done:{}};save();go(0)}}})};
+tickets:()=>({html:`<section class="thead"><h1 tabindex="-1">5 פניות <span class="tint">מחכות במוקד</span></h1><p class="lead">פנייה אחת בכל פעם: לבחור את השאלה שמוסיפה מידע, בלי לקבוע מראש מה התקלקל.</p></section>
+<div class="tk" id="tk"><div class="tabs" role="tablist" aria-label="פניות">${T.map((t,i)=>`<button class="tab" role="tab" id="tt${i}" aria-controls="tp${i}" aria-selected="false" tabindex="-1"><span class="st" aria-hidden="true"></span><span class="tw">פנייה </span>${i+1}</button>`).join('')}</div>
+${T.map((t,i)=>`<div class="tpanel" role="tabpanel" id="tp${i}" aria-labelledby="tt${i}" hidden>${ticketHTML(i)}</div>`).join('')}<span class="tnav" id="tnav"><button class="btn soft" id="tprev">→ לפנייה הקודמת</button><button class="btn" id="tnext">לפנייה הבאה ←</button></span></div><div hidden>${gateHTML('tickets',NEXT.tickets)}</div>`,init(){T.forEach((t,i)=>quiz('t'+(i+1),t));
+ const tabs=$$('.tab'),pans=$$('.tpanel'),nx=$('#tnext'),pv=$('#tprev'),nv=$('#tnav'),N=T.length,dn=()=>T.map((t,i)=>!!S.done['t'+(i+1)]);let c=dn().indexOf(false);if(c<0)c=0;
+ const paint=()=>{const d=dn(),open=d.indexOf(false);tabs.forEach((b,j)=>{b.classList.toggle('y',d[j]);b.setAttribute('aria-label',`פנייה ${j+1}${d[j]?', נענתה':''}`)});pans.forEach((p,j)=>{const st=$('.pill.st',p);st.textContent=d[j]?'טופלה':'פתוחה';st.classList.toggle('ok',d[j])});
+  pv.hidden=c===0;if(c<N-1)nx.textContent='לפנייה הבאה ←';else nx.textContent=open>=0?'לפנייה שלא נענתה ←':'לסיום המסע ←';nx.disabled=!d[c]};
+ const show=(i,focus)=>{c=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pans.forEach((p,j)=>p.hidden=j!==i);$('.tq-side .row',pans[i]).appendChild(nv);paint();if(focus){$('#tk').scrollIntoView({behavior:'smooth',block:'start'});const h=$('h3',pans[i]);h.tabIndex=-1;h.focus({preventScroll:true})}};
+ tabs.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const n=(c+d+N)%N;show(n);tabs[n].focus();e.preventDefault()}}});
+ nx.onclick=()=>{const d=dn();if(c<N-1)show(c+1,true);else if(d.indexOf(false)>=0)show(d.indexOf(false),true);else $('#next').click()};pv.onclick=()=>show(c-1,true);
+ $('#tk').addEventListener('click',()=>setTimeout(paint));show(c)}}),
+finish:()=>{const nm=uname(),sum=total(),good=sum>=60,low=PK.slice().sort((a,b)=>partPts(a)-partPts(b))[0],lowTxt=PART[low].n?`שכבה ${PART[low].n}`:'הפניות במוקד',msg=sum===100?'ציון מושלם. כל תשובה נבחרה כבר בניסיון הראשון.':sum>=85?'מצוין. רוב התשובות נבחרו כבר בניסיון הראשון.':sum>=70?'יפה מאוד. הטעויות בדרך הן חלק מהלמידה.':sum>=60?`המסע הושלם. כדאי לחזור על ${lowTxt}, שם צברת הכי מעט נקודות.`:`הפעם זה היה מאתגר, וזה בסדר. מומלץ לחזור על החומר, להתחיל מ${lowTxt}, ולנסות שוב עם התחלה מחדש.`;return{html:`<section style="display:grid;gap:18px;justify-items:center;text-align:center"><h1 tabindex="-1">${good&&nm?`כל הכבוד, <span class="tint">${nm}</span>!`:nm?`${nm}, המסע <span class="tint">הושלם</span>`:'המסע <span class="tint">הושלם</span>'}</h1><p class="lead">${good&&nm?'המסע הושלם. ':''}מהיום, מאחורי כל פנייה יש שאלה טובה: איזה שירות, איזה ייצוג, איזו שיחה, ומה עדיין לא ידוע.</p></section>
+<section class="panel" style="justify-items:center;text-align:center"><h2>${nm?`הציון של ${nm}`:'הציון במסע'}</h2><p class="score" dir="ltr">${sum} / 100</p><p class="lead" style="margin:0">${msg}</p><div class="badges big">${PK.map(badgeHTML).join('')}</div>
+<div class="cert"><label for="cname" class="mut">שם לתעודה<input id="cname" maxlength="40" autocomplete="off" value="${nm}"></label><button class="btn" id="cert">הורדת תעודת סיום</button></div></section>
+<div class="cards">${[7,6,5].map(card).join('')}</div><section class="panel gate"><p>אפשר לחזור לכל שלב מהסרגל.</p><button class="btn soft" id="rst">התחלה מחדש</button></section>`,init(){if(total()>=60)Snd.play('finish');const b=$('#rst');b.onclick=()=>{if(!b.dataset.y){b.dataset.y=1;b.textContent='למחוק את ההתקדמות? לחיצה נוספת לאישור';return}S={max:0,done:{},name:S.name};save();go(0)};$('#cert').onclick=()=>certificate($('#cname').value.trim())}}}};
 function nav(){$('#nav').innerHTML=PAGES.map((p,i)=>`<li><button data-p="${i}" ${i>S.max?'disabled':''} ${i===cur?'aria-current="page"':''}>${p[1]}${i>S.max?'<span aria-label="נעול"> 🔒</span>':''}</button></li>`).join('');$$('[data-p]').forEach(b=>b.onclick=()=>go(+b.dataset.p));const a=$('[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth)a.scrollIntoView({inline:'center',block:'nearest'})}
-function show(i,focus){loops.forEach(f=>f());loops=[];cur=i;const k=PAGES[i][0],n=+k.slice(5)||0,v=VIEW[k]();$('#app').style.setProperty('--c',COL[k.startsWith('layer')?n:0]);$('#app').innerHTML=v.html;nav();v.init&&v.init();const x=$('#next');if(x){x.onclick=()=>go(i+1);paintGate()}scrollTo(0,0);if(focus)$('h1').focus({preventScroll:true});if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k)}
+function show(i,focus){loops.forEach(f=>f());loops=[];cur=i;const k=PAGES[i][0],n=+k.slice(5)||0,v=VIEW[k]();$('#app').style.setProperty('--c',COL[k.startsWith('layer')?n:0]);$('#app').innerHTML=v.html;nav();paintRail();v.init&&v.init();const x=$('#next');if(x){x.onclick=()=>go(i+1);paintGate()}scrollTo(0,0);if(focus)$('h1').focus({preventScroll:true});if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k)}
 function go(i){if(i>S.max)return;if(i===cur){return}const k=PAGES[i][0],n=k.startsWith('layer')?+k.slice(5):0;const CAP={7:'שכבה 7: עוטפים בבקשה',6:'שכבה 6: מפרקים לפיקסלים',5:'שכבה 5: פותחים שיחה'};if(n)portal(n,CAP[n],()=>show(i,true));else if(cur===0)portal(0,'מתחברים',()=>show(i,true));else show(i,true)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
 function route(first){let i=PAGES.findIndex(p=>p[0]===location.hash.slice(1));if(i<0)i=0;if(i>S.max){i=S.max;toast('השלב הזה ייפתח אחרי השלמת השלבים שלפניו.')}if(first)show(i);else if(i!==cur)go(i);else history.replaceState(null,'','#'+PAGES[cur][0])}
