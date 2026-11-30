@@ -362,10 +362,12 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>clamp((t-a)/(b-a
 const pick=a=>a[Math.random()*a.length|0];
 /* ---------- state ---------- */
 const PAGES=[['home','בית'],['basics','יסודות'],['send','שליחה'],['layer7','שכבה 7'],['layer6','שכבה 6'],['layer5','שכבה 5'],['compare','סיכום'],['tickets','תרגול'],['finish','סיום']];
+/* every visit starts from the beginning: progress lives only in this tab, and old saved progress is removed */
+try{['bts1','bts2','bts-snd','bts-mus','bts-voice'].forEach(k=>localStorage.removeItem(k))}catch(e){}
 let S={max:0,done:{}};
-try{const s=JSON.parse(localStorage.getItem('bts2'));if(s&&s.done)S=s}catch(e){}
+try{const s=JSON.parse(sessionStorage.getItem('bts2'));if(s&&s.done)S=s}catch(e){}
 const resumeAt=()=>{for(let i=1;i<PAGES.length-1;i++){const n=NEED[PAGES[i][0]];if(n&&!n.every(x=>S.done[x]))return Math.max(1,Math.min(i,S.max))}return 1};
-const save=()=>{try{localStorage.setItem('bts2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{sessionStorage.setItem('bts2',JSON.stringify(S))}catch(e){}};
 const NEED={basics:['bsteps','qb'],send:['film-send'],layer7:['film-7','g7','q7'],layer6:['film-6','g6','q6'],layer5:['film-5','g5','q5'],compare:['gc'],tickets:['t1','t2','t3','t4','t5']};
 const LBL={bsteps:'חמשת היסודות',qb:'שאלה','film-send':'צפייה בפירוק המסך','film-7':'סרטון','film-6':'סרטון','film-5':'סרטון',g7:'תרגול',g6:'תרגול',g5:'תרגול',q7:'שאלה',q6:'שאלה',q5:'שאלה',gc:'התאמה מלאה',t1:'פנייה 1',t2:'פנייה 2',t3:'פנייה 3',t4:'פנייה 4',t5:'פנייה 5'};
 let cur=0,loops=[];
@@ -462,7 +464,7 @@ const GW=48,GH=32,cells=(()=>{const d=shot.getContext('2d').getImageData(0,0,480
 /* ---------- sound: everything is synthesized; put file paths here to replace ---------- */
 /* background music and finish jingle: generated with Stable Audio (stableaudio.com), free plan */
 const AUDIO={background:'audio/bg.mp4',finish:'audio/finish.mp4'};
-const Snd=(()=>{let ac,master,bg,noise,on=true,mus=true,timer,el,ride;try{on=localStorage.getItem('bts-snd')!=='0';mus=localStorage.getItem('bts-mus')!=='0'}catch(e){}
+const Snd=(()=>{let ac,master,bg,noise,on=true,mus=true,timer,el,ride;try{on=sessionStorage.getItem('bts-snd')!=='0';mus=sessionStorage.getItem('bts-mus')!=='0'}catch(e){}
  const now=()=>ac.currentTime;
  function tone(f,t,d,v,type='sine',out=master,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d*.2));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
  function pad(f,t,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*1.004;lp.type='lowpass';lp.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);o2.connect(lp);lp.connect(g).connect(bg);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)}
@@ -490,8 +492,8 @@ const Snd=(()=>{let ac,master,bg,noise,on=true,mus=true,timer,el,ride;try{on=loc
  function stopRide(){if(ride){const x=ride;ride=null;x.gain.setTargetAtTime(0,now(),.12);setTimeout(()=>x.disconnect(),900)}}
  function paint(){const b=$('#snd-toggle'),m=$('#mus-toggle');b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 צלילים':'🔇 צלילים';b.setAttribute('aria-label',on?'צלילי האתר פועלים. לחיצה להשתקה':'צלילי האתר מושתקים. לחיצה להפעלה');m.setAttribute('aria-pressed',mus);m.textContent=mus?'♪ מוזיקה':'♪ מוזיקה כבויה';m.setAttribute('aria-label',mus?'מוזיקת רקע פועלת. לחיצה להשתקה':'מוזיקת רקע כבויה. לחיצה להפעלה')}
  const stopMusic=()=>{clearInterval(timer);timer=0;if(el)el.pause()};
- function toggle(){on=!on;try{localStorage.setItem('bts-snd',on?'1':'0')}catch(e){}paint();if(on)unlock();else{stopRide();if(!mus&&ac)ac.suspend()}document.dispatchEvent(new CustomEvent('sndchange'))}
- function toggleMus(){mus=!mus;try{localStorage.setItem('bts-mus',mus?'1':'0')}catch(e){}paint();if(mus){unlock();if(ac){bg.gain.cancelScheduledValues(0);bg.gain.value=.55}}else{stopMusic();if(!on&&ac)ac.suspend()}}
+ function toggle(){on=!on;try{sessionStorage.setItem('bts-snd',on?'1':'0')}catch(e){}paint();if(on)unlock();else{stopRide();if(!mus&&ac)ac.suspend()}document.dispatchEvent(new CustomEvent('sndchange'))}
+ function toggleMus(){mus=!mus;try{sessionStorage.setItem('bts-mus',mus?'1':'0')}catch(e){}paint();if(mus){unlock();if(ac){bg.gain.cancelScheduledValues(0);bg.gain.value=.55}}else{stopMusic();if(!on&&ac)ac.suspend()}}
  document.addEventListener('visibilitychange',()=>{if(!ac||(!on&&!mus))return;if(document.hidden){ac.suspend();if(el)el.pause()}else{ac.resume();if(el&&mus)el.play().catch(()=>{})}});
  $('#snd-toggle').onclick=e=>{e.stopPropagation();toggle()};$('#mus-toggle').onclick=e=>{e.stopPropagation();toggleMus()};paint();
  document.addEventListener('click',e=>{if(e.target.closest('#snd-toggle,#mus-toggle'))return;unlock();if(e.target.closest('button'))play('tap')},true);
@@ -562,7 +564,7 @@ const FILM={
  if(i===2){const cut=p>.28&&p<.55;line(1,cut);const sx=lerp(a,b,.55);c.fillStyle=COL[0];c.beginPath();c.arc(sx,y,10,0,7);c.fill();txt(c,'נקודת סנכרון',sx,y+38,16,COL[0]);const u=p<.28?p/.28*.7:p<.55?.7:lerp(.55,1,seg(p,.55,.95));if(!cut)chunk(u,2);else txt(c,'הפרעה',w/2,y-50,22,'#ffb3a1')}
  if(i===3){line(1-ease(seg(p,.25,.8)));if(p>.75)txt(c,'השיחה הסתיימה',w/2,y-46,22,k)}}};
 /* narrated films: the voice is the clock; add an entry per layer once its recording exists */
-let voiceOn=true;try{voiceOn=localStorage.getItem('bts-voice')!=='0'}catch(e){}
+let voiceOn=true;try{voiceOn=sessionStorage.getItem('bts-voice')!=='0'}catch(e){}
 const PIC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',again:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>'};
 function setPlayBtn(b,label){b.setAttribute('aria-label',label);b.title=label;b.innerHTML=PIC[label==='השהיה'?'pause':label==='צפייה חוזרת'?'again':'play']}
 const VOICE={7:{src:'audio/layer7.mp4',total:26.31,starts:[0,6.9,15.4,20.9],cues:[[0,'שולחים פנייה עם צילום מסך.'],[2.3,'לוחצים על שליחה.'],[3.9,'מכאן, שכבת היישום מתחילה לעבוד.'],[6.9,'אבל לאן שולחים?'],[8.8,'DNS מתרגם את שם השרת לכתובת.'],[12,'בלי זה, הבקשה לא יודעת לאן ללכת.'],[15.4,'עכשיו הבקשה יוצאת.'],[17.1,'היא כתובה לפי כללים מוסכמים: פרוטוקול HTTP.'],[20.9,'והשרת עונה.'],[22.4,'גם הודעת שגיאה היא תשובה.'],[24.3,'היא אומרת לנו מה השתבש.']]},
@@ -582,7 +584,7 @@ function film(n){const el=$('#film'),cv=$('canvas',el),cp=$('.capt',el),bar=$('.
  sk.onpointerup=sk.onpointercancel=e=>{if(!drag)return;drag=false;sk.classList.remove('drag');seekTo(frac(e))};
  sk.onkeydown=e=>{const rtl=getComputedStyle(sk).direction==='rtl',k=e.key,d={ArrowLeft:rtl?5:-5,ArrowRight:rtl?-5:5,ArrowUp:5,ArrowDown:-5}[k];if(d!==undefined){seekTo((t+d)/TOT);e.preventDefault()}else if(k==='Home'){seekTo(0);e.preventDefault()}else if(k==='End'){seekTo(1);e.preventDefault()}};
  const vb=$('#vmute',el),vpaint=()=>{if(!vb)return;vb.setAttribute('aria-pressed',voiceOn);vb.setAttribute('aria-label',voiceOn?'השתקת הקריינות':'הפעלת הקריינות');vb.title=voiceOn?'השתקת הקריינות':'הפעלת הקריינות';vb.innerHTML=voiceOn?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>'};
- if(vb){vpaint();vb.onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('bts-voice',voiceOn?'1':'0')}catch(e){}if(au)au.muted=!voiceOn;if(run&&useAu)Snd.duck(voiceOn);vpaint()}}
+ if(vb){vpaint();vb.onclick=()=>{voiceOn=!voiceOn;try{sessionStorage.setItem('bts-voice',voiceOn?'1':'0')}catch(e){}if(au)au.muted=!voiceOn;if(run&&useAu)Snd.duck(voiceOn);vpaint()}}
  const hid=()=>{if(document.hidden&&run)stop()};document.addEventListener('visibilitychange',hid);
  loops.push(()=>{live=false;run=false;if(au)au.pause();if(url)URL.revokeObjectURL(url);Snd.duck(false);document.removeEventListener('visibilitychange',hid)});requestAnimationFrame(tick)}
 /* ---------- practice components ---------- */
