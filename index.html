@@ -76,6 +76,105 @@ blockquote{margin:0;font-size:21px;line-height:1.5}
 .qmsg blockquote{background:#060720;border-radius:18px;padding:16px 20px;border-inline-start:4px solid var(--c)}
 [data-quiz] h3{color:var(--c);font-size:21px;display:flex;gap:12px;align-items:center;margin:0;padding-top:4px}
 [data-quiz] h3::before{content:"?";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,transparent);border:2px solid var(--c);font:800 16px var(--disp)}
+/* notes round: jump hint, basics, flips, drag, mail */
+.jump{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--act) 10%,#0a0c2a);border:1px solid color-mix(in srgb,var(--act) 40%,transparent)}
+.jump p{margin:0;font-weight:500}.jump .btn{font-size:15px;padding:9px 16px}
+.bnav{justify-content:space-between}
+.twwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.twdef{position:sticky;top:90px;border-radius:20px;padding:22px;background:#0a0c2a;border:2px solid color-mix(in srgb,var(--c,#3a4090) 60%,transparent);display:grid;gap:8px;min-height:180px;align-content:start}
+.twdef .twn{font:800 44px var(--disp);color:var(--c);line-height:1}.twdef b{font-size:21px;color:var(--c)}.twdef p{margin:0;font-size:18px;line-height:1.6}
+.terms div{border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:18px;padding:18px 20px;background:color-mix(in srgb,var(--c) 10%,#0a0c2a);display:grid;gap:6px}
+.terms dt{font-size:21px}.terms dd{font-size:17px;line-height:1.55}
+.flip,.flipcard{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer;perspective:1200px}
+.fl-in,.fc-in{display:grid;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .fl-in,.flipcard[aria-pressed=true] .fc-in{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .fl-in,.flip:focus-visible .fl-in,.flipcard:hover .fc-in,.flipcard:focus-visible .fc-in{transform:rotateY(180deg)}.flip,.flipcard{cursor:default}}
+.fl-f,.fl-b,.fc-f,.fc-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl-b,.fc-b{transform:rotateY(180deg)}
+.fl-f,.fl-b{background:var(--surf);border-radius:28px;padding:26px;box-shadow:12px 12px 30px var(--lo),-6px -6px 22px rgba(60,68,160,.2);display:grid;gap:10px;align-content:center;min-height:170px}
+.fl-f,.fl-b{justify-items:center;text-align:center}.fl-f h2{margin:0}.fl-f small{color:var(--mut)}
+.fl-b{border:2px solid color-mix(in srgb,var(--c) 50%,transparent)}.fl-b p{margin:0;font-size:17px;line-height:1.6}
+.fc-b{border-radius:26px;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 26%,#0b0d2b),color-mix(in srgb,var(--c) 9%,#0b0d2b));box-shadow:14px 14px 34px var(--lo)}
+.fc-b b{font:800 40px var(--disp);color:var(--c)}.fc-b em{font-style:normal;color:var(--mut);font-size:14px}.fc-b strong{font-size:21px;line-height:1.4}
+.flip:focus-visible,.flipcard:focus-visible{outline:3px solid var(--act);outline-offset:4px;border-radius:28px}
+.dm{display:grid;gap:16px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:62px;padding:12px;border-radius:16px;border:2px dashed #2c3170;align-items:center}
+.chip{font:700 16px var(--body);padding:10px 18px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,#11143a);color:var(--fg);border:2px solid var(--c);cursor:grab;touch-action:none;box-shadow:3px 3px 8px var(--lo);user-select:none}
+.chip.sel{outline:3px solid var(--act);outline-offset:2px}.chip.lift{opacity:.35}.chip:disabled{cursor:default;opacity:1}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.drows{display:grid;gap:12px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:8px 18px;align-items:center}
+.dslot{min-height:56px;border-radius:14px;border:2px dashed #3a4090;display:flex;align-items:center;justify-content:center;padding:4px;cursor:pointer;transition:background .2s}
+.dslot .ph{color:var(--mut);font-size:14px}.dslot.filled{border-style:solid;border-color:var(--c)}.dslot.over{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.sfb{grid-column:1/-1}.sfb:empty{display:none}
+.mail{border-radius:14px;overflow:hidden;background:#f4f6fc;color:#1d2142;box-shadow:0 0 0 6px #05061a,0 0 0 7px #2a2f6e,0 18px 40px rgba(0,0,0,.5)}
+.mail-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e1e5f2;font-size:14.5px}
+.mail-head span{color:#6a7099;margin-inline-end:6px}
+.mail-body{padding:16px;display:grid;gap:10px}.mail-body p{margin:0}
+.mail .sample{background:#fff;color:#1d2142;border:1px solid #e1e5f2;font-size:22px;padding:14px 18px}
+.mail-enc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:#e9ecf7;font-size:14px;color:#4a5080}
+.encb{font:600 14px var(--body);padding:7px 14px;border-radius:8px;border:1px solid #c5cbe6;background:#fff;color:#1d2142;cursor:pointer}
+.encb[aria-pressed=true]{background:#2f5bd8;color:#fff;border-color:#2f5bd8}
+/* check buttons: clearly an action, not another answer */
+.btn[data-check]{background:color-mix(in srgb,#8d95e6 12%,#0d1032);color:#dfe2ff;border:1.5px solid color-mix(in srgb,#8d95e6 50%,transparent);box-shadow:none;font-weight:600}
+.btn[data-check]::before{content:"✓ ";color:color-mix(in srgb,#8d95e6 80%,white)}
+.btn[data-check]:not(:disabled):hover{background:color-mix(in srgb,#8d95e6 20%,#0d1032);border-color:color-mix(in srgb,#8d95e6 75%,transparent)}
+.btn[data-check]:disabled{background:transparent;border-color:#33387a;color:#7f84b3}
+.btn[data-check]:disabled::before{color:inherit}
+.btn[data-show]{background:none;box-shadow:none;color:var(--mut);text-decoration:underline;padding-inline:8px}
+.btn.back{background:transparent;color:var(--fg);border:2px solid #6f75b8;box-shadow:none}
+.btn.back:not(:disabled):hover{border-color:var(--fg);background:rgba(255,255,255,.04)}
+.btn.back:disabled{border-color:#2c3170;color:#4a4f80}
+.bnav .btn,.tnav .btn{font-size:17px;padding:11px 24px;border-radius:16px;min-width:124px;border:2px solid transparent}
+.bnav .btn.back,.tnav .btn.back{border-color:#6f75b8}
+.tq .tnav .btn{font-size:15px;padding:10px 18px;min-width:0}
+/* layer tabs in basics 3/5: the selected layer joins its definition panel */
+.twwrap{gap:0}
+.tower{gap:8px;max-width:none}
+.tower .opt{margin-inline-end:16px;position:relative;transition:margin .2s}
+.tower .opt[aria-pressed=true]{margin-inline-end:-2px;z-index:2;background:#0a0c2a;box-shadow:none;border:2px solid var(--c);border-inline-end-color:#0a0c2a;border-start-end-radius:0;border-end-end-radius:0}
+.twdef{border-color:var(--c,#3a4090);min-height:100%}
+.twdef[data-pos=first]{border-start-start-radius:0}
+.twdef[data-pos=last]{border-end-start-radius:0}
+.twdef .tws{font-weight:600;color:#dfe2ff}
+.twdef p{font-size:17px}
+.twc{font:500 12px var(--body);color:var(--mut);border:1px solid #3a3f7a;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.twe{margin-top:6px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,#070925);border-inline-start:3px solid var(--c);font-size:16px;line-height:1.55}
+.twe span{display:block;font-size:13px;font-weight:600;color:var(--c);margin-bottom:2px}
+@media(max-width:800px){.twdef[data-pos]{border-radius:20px}}
+@media(max-width:800px){.tower .opt{margin-inline-end:0}.tower .opt[aria-pressed=true]{margin-inline-end:0;border-inline-end-color:var(--c);border-radius:16px}.twwrap{gap:14px}}
+@media(max-width:800px){.twwrap,.drow{grid-template-columns:1fr}.twdef{position:static;min-height:0}.hero .flipcard{justify-self:center;grid-row:1}}
+#practice{scroll-margin-top:96px}
+.jumpc{display:flex;justify-content:center;margin-block:-24px}
+.jumpb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font:600 16px var(--body);color:var(--fg);background:transparent;border:2px solid #6f75b8;border-radius:999px;padding:10px 26px 8px;cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+.jumpb .ja{font-size:20px;line-height:1;color:var(--act)}
+.jumpb:hover{border-color:var(--fg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.selw{position:relative}
+.selw::after{content:"";position:absolute;inset-inline-end:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.msel{appearance:none;-webkit-appearance:none;width:100%;font:500 16px var(--body);color:var(--fg);background:#0a0c2a;border:2px solid #3a4090;border-radius:14px;padding:12px 16px;padding-inline-end:44px;cursor:pointer;transition:border-color .2s}
+.msel:hover{border-color:#6f75b8}.msel:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.msel.filled{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.msel.ok{border-color:var(--l5);color:var(--l5);cursor:default;opacity:1}
+.msel option{background:#0f1235;color:#eef0ff}
+.msel option:disabled{color:#5a5f8e}
+.dd{text-align:start;display:block}
+.selw.open .msel{border-color:var(--c)}
+.selw.open::after{transform:translateY(-30%) rotate(225deg)}
+.ddl{position:absolute;z-index:30;top:calc(100% + 6px);inset-inline:0;margin:0;padding:6px;list-style:none;background:#141845;border:1.5px solid color-mix(in srgb,var(--c) 45%,#3a4090);border-radius:14px;box-shadow:0 14px 32px rgba(0,0,0,.55);display:grid;gap:2px}
+.ddl li{padding:10px 14px;border-radius:10px;cursor:pointer;color:var(--fg);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.ddl li:hover,.ddl li:focus{background:color-mix(in srgb,var(--c) 22%,transparent);outline:none}
+.ddl li[aria-selected=true]{color:var(--c);font-weight:700}
+.ddl li[aria-selected=true]::after{content:"✓"}
+.ddl li[aria-disabled=true]{color:#565b8a;cursor:not-allowed;background:none}
+#play.playb{width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+#play svg{width:24px;height:24px;fill:#231000}
+#play svg.ln{fill:none;stroke:#231000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.crmcol{display:grid;gap:14px;align-content:start}
+.tqnav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding-top:16px;border-top:1px solid rgba(111,117,184,.22)}
+.tq #tnext,.tq #tprev{font-size:15px;padding:10px 18px;border-radius:16px;border:2px solid transparent}
+.tq #tprev{border-color:#6f75b8}
+.tq #tnext{margin-inline-start:auto}
 /* prizes: mini layer cards */
 .mc{position:relative;width:46px;aspect-ratio:5/7;border-radius:10px;display:grid;place-items:center;background:#0b0d2b;border:2px dashed #2c3170;opacity:.55;transition:opacity .4s,background .4s,box-shadow .4s;outline:none}
 .mc .mcf{font:800 20px var(--disp);color:#3a3f7a}
@@ -111,6 +210,7 @@ body.has-rail main{padding-bottom:110px}
 #uname{font:500 18px var(--body);color:var(--fg);background:#0a0c2a;border:2px solid #2a2f6a;border-radius:14px;padding:11px 16px;width:min(260px,80vw);text-align:center}
 #uname:focus{border-color:var(--act);outline:none}
 .hi{font-size:19px;font-weight:500;margin:0}
+#restart{font-size:15px;padding:10px 20px}
 /* tickets: compact page */
 main:has(#tk){gap:18px;padding-block:18px 40px}
 .thead{display:grid;gap:4px}.thead h1{font-size:clamp(26px,3.4vw,38px)}.thead .lead{font-size:17px;margin:0}
@@ -187,6 +287,20 @@ thead th{font-size:20px}
 /* ticket + stack */
 .compose{max-width:640px;margin:auto;width:100%}
 .compose canvas{width:100%;max-width:380px;border-radius:14px;display:block}
+.chatwin{border-radius:14px;overflow:hidden;background:#eef1fa;color:#1d2142;box-shadow:0 0 0 6px #05061a,0 0 0 7px #2a2f6e,0 18px 40px rgba(0,0,0,.5)}
+.chat-body{padding:16px;display:grid;gap:12px;min-height:90px}
+.cmsg{display:flex;gap:10px;align-items:flex-end}
+.cmsg .av{width:32px;height:32px;font-size:14px}
+.bub{background:#fff;border:1px solid #e1e5f2;border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:80%;font-size:15px;line-height:1.5;display:grid}
+.bub b{font-size:12.5px;color:#2f5bd8}.bub time{font-size:11px;color:#8a90b8;justify-self:end}
+.chat-compose{display:flex;gap:12px;align-items:flex-end;padding:12px 14px;background:#fff;border-top:1px solid #e1e5f2}
+.draft{flex:1;min-width:0;display:grid;gap:10px;padding:10px 12px;border:1.5px solid #c9d2f2;border-radius:14px;background:#f8f9fe}
+.draft p{margin:0;font-size:15.5px}
+.attach{display:grid;gap:4px;justify-items:start;padding:6px;border-radius:10px;background:#e9ecf7;width:fit-content;max-width:100%}
+.attach canvas{max-width:200px;border-radius:8px}.attach span{font-size:12.5px;color:#3b4590}
+.sendb{flex:none;font-size:16px;padding:12px 20px}
+.sendb span{display:inline-block;transform:scaleX(-1)}
+@media(max-width:600px){.chat-compose{flex-direction:column;align-items:stretch}.attach canvas{max-width:160px}}
 .stackwrap{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:center}
 .stage{height:560px;perspective:1300px;display:grid;place-items:center;direction:ltr;min-width:0}
 .stk{width:340px;height:226px;position:relative;transform-style:preserve-3d}
@@ -207,15 +321,35 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--act);direction:rtl}
 #updown{width:100%;height:380px;display:block}
 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0}.terms dt{font-weight:700;color:var(--c)}.terms dd{margin:0}
 .btn.snd{font-size:14px;padding:8px 14px;white-space:nowrap;flex:none}
+.sndgrp{display:flex;gap:8px;flex:none}
+.vbtn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:2px solid #6f75b8;color:var(--fg);cursor:pointer}
+.vbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vbtn svg path:first-child{fill:currentColor}
+.vbtn:hover{border-color:var(--fg)}
+.vbtn[aria-pressed=false]{color:var(--mut);border-color:#3a3f7a}
+.btn.snd[aria-pressed=false]{color:var(--mut);box-shadow:inset 3px 3px 8px var(--lo),inset -2px -2px 6px var(--hi)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;background:#20245a;border-radius:14px;padding:12px 22px;max-width:92vw}
 @media(max-width:800px){body{font-size:17px}.hero,.stackwrap,.three,.mrow,.terms,.duo{grid-template-columns:1fr}.hero .card{justify-self:center;grid-row:1;width:180px}main{gap:40px;padding-block:32px 72px}.stage{height:400px}.stk{scale:.74}.brand{font-size:10px}header{flex-wrap:wrap;gap:8px}nav{order:3;width:100%}.film canvas{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* QA: readability on light screens, tap sizes, phone layouts */
+.crm-from small,.crm-meta dt,.mail-head span{color:#545a86}
+.crm-win{font-size:13px;color:#4c5285}
+.pill{font-size:13px}
+.crm-from small{font-size:13px}
+.att{color:#2b3580}
+.av{background:#3d6fe0}
+.encb{min-height:40px;padding:8px 16px;font-size:15px}
+.tblm{display:none}
+.tbc{border:2px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:18px;padding:16px 18px;background:color-mix(in srgb,var(--c) 8%,#0a0c2a);display:grid;gap:8px}
+.tbc b{color:var(--c);font-size:19px}.tbc dl{margin:0;display:grid;gap:6px}.tbc dl div{display:grid;grid-template-columns:72px 1fr;gap:10px}.tbc dt{color:var(--mut);font-size:15px}.tbc dd{margin:0}
+@media(max-width:700px){.tbl table{display:none}.tblm{display:grid;gap:14px}.tbl{overflow:visible}}
+@media(max-width:1299px){.rail{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#070925;border-top:1px solid #23286a}.rhelp{left:50%;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
 
 <canvas id="space" aria-hidden="true"></canvas>
-<header><div class="brand">BEHIND<br>THE SCREEN</div><nav aria-label="שלבי הלמידה"><ol id="nav"></ol></nav><button class="btn soft snd" id="snd-toggle" aria-pressed="true">צליל פועל</button></header>
+<header><div class="brand">BEHIND<br>THE SCREEN</div><nav aria-label="שלבי הלמידה"><ol id="nav"></ol></nav><span class="sndgrp"><button class="btn soft snd" id="mus-toggle" aria-pressed="true">♪ מוזיקה</button><button class="btn soft snd" id="snd-toggle" aria-pressed="true">🔊 צלילים</button></span></header>
 <main id="app"></main>
 <div id="portal" aria-hidden="true"><canvas></canvas><div class="cap"></div><button class="btn soft" id="skip">דילוג על המעבר</button></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -227,9 +361,10 @@ const COL={7:'#5b8cff',6:'#a974ff',5:'#5fe0c4',0:'#ff9d42'};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>clamp((t-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
 const pick=a=>a[Math.random()*a.length|0];
 /* ---------- state ---------- */
-const PAGES=[['home','בית'],['basics','יסודות'],['send','שליחה'],['layer7','שכבה 7'],['layer6','שכבה 6'],['layer5','שכבה 5'],['compare','השוואה'],['tickets','פניות'],['finish','סיום']];
+const PAGES=[['home','בית'],['basics','יסודות'],['send','שליחה'],['layer7','שכבה 7'],['layer6','שכבה 6'],['layer5','שכבה 5'],['compare','סיכום'],['tickets','תרגול'],['finish','סיום']];
 let S={max:0,done:{}};
 try{const s=JSON.parse(localStorage.getItem('bts2'));if(s&&s.done)S=s}catch(e){}
+const resumeAt=()=>{for(let i=1;i<PAGES.length-1;i++){const n=NEED[PAGES[i][0]];if(n&&!n.every(x=>S.done[x]))return Math.max(1,Math.min(i,S.max))}return 1};
 const save=()=>{try{localStorage.setItem('bts2',JSON.stringify(S))}catch(e){}};
 const NEED={basics:['bsteps','qb'],send:['film-send'],layer7:['film-7','g7','q7'],layer6:['film-6','g6','q6'],layer5:['film-5','g5','q5'],compare:['gc'],tickets:['t1','t2','t3','t4','t5']};
 const LBL={bsteps:'חמשת היסודות',qb:'שאלה','film-send':'צפייה בפירוק המסך','film-7':'סרטון','film-6':'סרטון','film-5':'סרטון',g7:'תרגול',g6:'תרגול',g5:'תרגול',q7:'שאלה',q6:'שאלה',q5:'שאלה',gc:'התאמה מלאה',t1:'פנייה 1',t2:'פנייה 2',t3:'פנייה 3',t4:'פנייה 4',t5:'פנייה 5'};
@@ -238,7 +373,7 @@ let cur=0,loops=[];
 let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>DL=d,()=>{})}catch(e){}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uname=()=>esc((S.name||'').trim());
-const PART={layer7:{items:['g7','q7'],n:7,t:'הדלפק',d:'שכבה 7: תרגול ושאלה'},layer6:{items:['g6','q6'],n:6,t:'הפריזמה',d:'שכבה 6: תרגול ושאלה'},layer5:{items:['g5','q5'],n:5,t:'הגשר',d:'שכבה 5: תרגול ושאלה'},tickets:{items:['t1','t2','t3','t4','t5'],n:0,t:'הצטיינות במוקד',d:'5 פניות במוקד'}};
+const PART={layer7:{items:['g7','q7'],n:7,t:'בקשה ושירות',d:'שכבה 7: תרגול ושאלה'},layer6:{items:['g6','q6'],n:6,t:'עטיפה ותרגום',d:'שכבה 6: תרגול ושאלה'},layer5:{items:['g5','q5'],n:5,t:'ניהול שיחה',d:'שכבה 5: תרגול ושאלה'},tickets:{items:['t1','t2','t3','t4','t5'],n:0,t:'הצטיינות במוקד',d:'5 פניות במוקד'}};
 const PK=['layer7','layer6','layer5','tickets'],MAXP={g7:15,g6:15,g5:15,q7:10,q6:10,q5:10,t1:5,t2:5,t3:5,t4:5,t5:5},MISS={};
 const miss=id=>{MISS[id]=(MISS[id]||0)+1};
 const gamePts=(id,showed)=>showed?5:Math.max(5,15-4*(MISS[id]||0));
@@ -271,24 +406,24 @@ async function certificate(name){await document.fonts.ready;const W=1600,H=1000,
 function finish(k){if(!S.done[k]){S.done[k]=1;save();Snd.play('ok')}paintGate()}
 /* ---------- content ---------- */
 const ICON={7:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="62" rx="9"/><path d="M8 34h84M50 88V50M36 62l14-13 14 13"/></svg>',
-6:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 92 50 50 92 8 50zM29 29l42 42M71 29 29 71M50 8v84M8 50h84"/></svg>',
-5:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="17" cy="66" r="11"/><circle cx="83" cy="66" r="11"/><path d="M17 55C22 14 78 14 83 55M28 66h44M50 25v41"/></svg>'};
-const NAME={7:'הדלפק',6:'הפריזמה',5:'הגשר'};
+6:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="22" width="80" height="58" rx="8"/><path d="M10 30l40 28 40-28M28 66h14M58 66h14M46 66l4-4 4 4"/></svg>',
+5:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 18h46a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-12 10V52h-8a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6zM70 40h16a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-4v10L70 72H50a6 6 0 0 1-6-6v-6"/></svg>'};
+const NAME={7:'בקשה ושירות',6:'עטיפה ותרגום',5:'ניהול שיחה'};
 const card=n=>`<div class="card" style="--c:${COL[n]}" role="img" aria-label="קלף שכבה ${n}, ${NAME[n]}"><b>${n}</b>${ICON[n]}<i>${NAME[n]}</i><b aria-hidden="true">${n}</b></div>`;
 const L={
-7:{trail:'המסע מתחיל כאן. צילום המסך צורף לפנייה, והיישום רוצה לשלוח אותו לשרת.',terms:[['יישום', 'תוכנה שמשתמשים בה, כמו דפדפן או תוכנת דואר.'], ['פרוטוקול', 'כללים מוסכמים לתקשורת.'], ['כתובת IP', 'מספר שמזהה יעד ברשת, למשל שרת.']],t:'שכבת היישום',en:'Application',lead:'הדלפק של הרשת: כאן יישומים מבקשים שירותי תקשורת ומקבלים תשובה.',
+7:{trail:'המסע מתחיל כאן. צילום המסך צורף לפנייה, והיישום רוצה לשלוח אותו לשרת.',terms:[['יישום', 'תוכנה שמשתמשים בה, כמו דפדפן או תוכנת דואר.'], ['פרוטוקול', 'כללים מוסכמים לתקשורת.'], ['כתובת IP', 'מספר שמזהה יעד ברשת, למשל שרת.']],t:'שכבת היישום',en:'Application',lead:'בקשה ושירות: כאן יישומים מבקשים שירותי תקשורת ומקבלים תשובה.',
  roles:[['HTTP','בקשות ותשובות, למשל לפתיחת דף.'],['SMTP','שליחה והעברה של דואר אלקטרוני.'],['DNS','בירור כתובת לפי שם, כמו שם של אתר.']],
  note:'הדפדפן משתמש בשירותי השכבה, אבל הוא לא השכבה עצמה. הכפתורים והעיצוב הם ממשק.',
  tk:['אתרים אחרים נפתחים, אבל במערכת הארגונית מופיעה שגיאה.','מה כתוב בהודעת השגיאה, והאם היא מופיעה גם אצל עובדים נוספים?','נדע מה השירות מדווח, ואם הבעיה משותפת. עדיין אין הוכחה לתקלה בשכבה 7.'],
  film:['צילום מסך של תקלה מצורף לפנייה. לוחצים על שליחה.','לאיזו כתובת לפנות? DNS מברר את הכתובת לפי שם השרת.','הבקשה יוצאת לפי כללים מוסכמים: פרוטוקול HTTP.','השרת מחזיר תשובה. גם הודעת שגיאה היא תשובה.'],
  gt:'איזה פרוטוקול מתאים?',q:{c:'שלושה תיאורים של עבודה בדפדפן.',q:'איזה תיאור מדגים שירות תקשורת של שכבת היישום?',a:0,o:[['הדפדפן משתמש ב־HTTP כדי לבקש דף מהשרת.','HTTP מגדיר תקשורת של בקשות ותגובות. זהו שירות תקשורת ליישום.'],['הדפדפן מציג כפתור כחול ולכן הוא שכבה 7.','צבע הכפתור שייך לממשק המשתמש. שכבת היישום עוסקת בשירותי תקשורת, ולא בכל מה שנראה במסך.'],['הטקסט מקודד ב־UTF-8 כדי לייצג אותיות.','UTF-8 מגדיר ייצוג של תווים. כאן חיפשנו את השירות שבאמצעותו מבקשים דף.']]}},
-6:{trail:'בשכבה 7 הוכנה הבקשה. עכשיו השאלה היא באיזו צורה המידע מיוצג.',terms:[['פיקסל', 'נקודת צבע אחת בתמונה.'], ['סיבית', 'ערך אחד: 0 או 1. כך מחשבים מייצגים מידע.'], ['פורמט', 'מבנה מוסכם לקובץ, למשל PNG לתמונה.']],t:'שכבת הייצוג',en:'Presentation',lead:'הפריזמה של הרשת: היא עוסקת בצורת המידע, כדי שהצד השני יוכל לפרש אותו.',
+6:{trail:'בשכבה 7 הוכנה הבקשה. עכשיו השאלה היא באיזו צורה המידע מיוצג.',terms:[['פיקסל', 'נקודת צבע אחת בתמונה.'], ['סיבית', 'ערך אחד: 0 או 1. כך מחשבים מייצגים מידע.'], ['פורמט', 'מבנה מוסכם לקובץ, למשל PNG לתמונה.']],t:'שכבת הייצוג',en:'Presentation',lead:'עטיפה ותרגום: השכבה עוטפת את המידע בקידוד, בדחיסה ובהצפנה, ומתרגמת אותו כך שהצד השני יוכל לפרש אותו.',
  roles:[['קידוד','כללים מוסכמים לייצוג, למשל אותיות כמספרים.'],['דחיסה','צמצום נפח הנתונים ופריסתם בצד המקבל.'],['הצפנה','הגנה על התוכן. לקריאה צריך מפתח מתאים.']],
  note:'קידוד ודחיסה אינם הצפנה. קובץ קטן יותר אינו בהכרח מוגן.',
  tk:['הקובץ נפתח והמספרים בסדר, אבל השמות בעברית הפכו לסימנים.','באיזו תוכנה הקובץ נוצר, ובאיזו תוכנה פתחת אותו?','נברר אם התוכנות מפרשות את הקובץ אחרת. השיבוש לבדו אינו מוכיח תקלה בשכבה 6.'],
  film:['כל נקודה בצילום המסך מיוצגת במספרים, לפי פורמט מוסכם.','דחיסה מצמצמת את נפח הנתונים.','הצפנה מגינה על התוכן. בלי מפתח אי אפשר לקרוא אותו.','בצד המקבל: פענוח, פריסה ופירוש לפי אותם כללים.'],
  gt:'השמות בדוח השתבשו',q:{c:'דוח הורד בהצלחה, ובו שמות משובשים.',q:'איזו בדיקה מתמקדת בייצוג הטקסט?',a:0,o:[['האם הקידוד שבו נפתח הקובץ תואם לקידוד שבו נוצר?','התאמה בין הקידודים נוגעת לפירוש התווים. זו בדיקה רלוונטית, ועדיין צריך לאמת את התוצאה.'],['האם פג תוקף הכניסה למערכת לפני ההורדה?','תוקף הכניסה נוגע להמשך הגישה. כאן הקובץ כבר הורד והשיבוש הוא בתווים.'],['האם כל תוכנת הדפדפן היא שכבת הייצוג?','הדפדפן מבצע תפקידים רבים. שכבת הייצוג היא תפקיד במודל, ולא שם אחר לדפדפן.']]}},
-5:{trail:'המידע כבר מיוצג בצורה מוסכמת. עכשיו השאלה היא איך מתנהלת השיחה.',terms:[['שיחה (Session)', 'מסגרת להחלפת מידע בין שני יישומים.'], ['סנכרון', 'תיאום של נקודה מוסכמת ברצף השיחה.'], ['חיבור לרשת', 'האפשרות לתקשר. היא עדיין לא שיחה פעילה.']],t:'שכבת השיחה',en:'Session',lead:'הגשר של הרשת: הקמה, ניהול וסיום של שיחה בין יישומים.',
+5:{trail:'המידע כבר מיוצג בצורה מוסכמת. עכשיו השאלה היא איך מתנהלת השיחה.',terms:[['שיחה (Session)', 'מסגרת להחלפת מידע בין שני יישומים.'], ['סנכרון', 'תיאום של נקודה מוסכמת ברצף השיחה.'], ['חיבור לרשת', 'האפשרות לתקשר. היא עדיין לא שיחה פעילה.']],t:'שכבת השיחה',en:'Session',lead:'ניהול שיחה: הקמה, ניהול וסיום של שיחה בין יישומים.',
  roles:[['הקמה','יצירת מסגרת להחלפת מידע.'],['ניהול','ארגון ותיאום של חילופי המידע.'],['סיום','סגירה מסודרת של השיחה.']],
  note:'חיבור לרשת אינו שיחה פעילה עם מערכת, כמו שקו טלפון פנוי אינו שיחה עם נציג.',
  tk:['השארתי את המערכת פתוחה, וכשחזרתי היא ביקשה שאכנס שוב.','זה קורה רק אחרי זמן ללא שימוש, או גם בזמן עבודה?','נבחין בין סיום פעילות אחרי המתנה לבין ניתוק בזמן עבודה. הסיבה יכולה להיות גם מדיניות אבטחה.'],
@@ -304,12 +439,12 @@ const CRM=[{id:'HD-24817',who:'מיכל ל.',dep:'מכירות',ch:'צ׳אט',at
 {id:'HD-24841',who:'דני ק.',dep:'שירות לקוחות',ch:'צ׳אט',at:'13:05',pr:2,sub:'שגיאה בכל שליחת דואר'}];
 const PR=['עדיפות רגילה','עדיפות גבוהה','דחוף'];
 function ticketHTML(i){const q=T[i],m=CRM[i],id='t'+(i+1),nm=uname();return`<section class="tq" data-quiz="${id}" style="--c:${COL[q.n]}">
-<article class="crm" aria-label="פנייה ${m.id}"><div class="crm-win"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><span>מערכת פניות · תור המוקד</span></div>
+<div class="crmcol"><article class="crm" aria-label="פנייה ${m.id}"><div class="crm-win"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><span>מערכת פניות · תור המוקד</span></div>
 <div class="crm-top"><span class="crm-id" dir="ltr">#${m.id}</span><span class="pill st">פתוחה</span><span class="pill pr p${m.pr}">${PR[m.pr]}</span></div>
 <div class="crm-body"><div class="crm-from"><span class="av" aria-hidden="true">${m.who[0]}</span><div><b>${m.who}</b><small>${m.dep} · ${m.ch} · ${m.at}</small></div></div>
 <dl class="crm-meta"><div><dt>נושא</dt><dd>${m.sub}</dd></div>${nm?`<div><dt>הוקצתה ל</dt><dd>${nm}</dd></div>`:''}</dl>
-<p class="crm-msg">${q.s}</p>${m.att?`<span class="att">📎 ${m.att}</span>`:''}</div></article>
-<div class="tq-side"><h3 id="${id}-h">${q.q}</h3><div class="opts" role="radiogroup" aria-labelledby="${id}-h">${q.o.map((o,j)=>`<button class="opt" role="radio" aria-checked="false" data-i="${j}">${o[0]}</button>`).join('')}</div><div role="status" class="out"></div><div class="row"><button class="btn soft" data-check disabled>בדיקת תשובה</button><button class="btn soft" data-show hidden>הצגת תשובה והסבר</button></div></div></section>`}
+<p class="crm-msg">${q.s}</p>${m.att?`<span class="att">📎 ${m.att}</span>`:''}</div></article></div>
+<div class="tq-side"><h3 id="${id}-h">${q.q}</h3><div class="opts" role="radiogroup" aria-labelledby="${id}-h">${q.o.map((o,j)=>`<button class="opt" role="radio" aria-checked="false" data-i="${j}">${o[0]}</button>`).join('')}</div><div role="status" class="out"></div><div class="row"><button class="btn soft" data-check disabled>בדיקת תשובה</button><button class="btn soft" data-show hidden>הצגת תשובה והסבר</button></div></div><div class="tqnav"></div></section>`}
 const T=[
 {n:0,s:'היי, אני לא מצליחה להיכנס למערכת ההזמנות. תוכלו לעזור?',q:'מה כדאי לשאול תחילה?',a:0,o:[['״מה קורה בזמן הניסיון להיכנס, ומה נוסח ההודעה?״','התיאור וההודעה יבהירו באיזה שלב הפעולה נעצרה. עדיין אין מספיק מידע כדי להסיק מה הסיבה.'],['״ניסית להתקין מחדש את הדפדפן?״','התקנה מחדש היא פעולה לפני בירור. עדיין לא ידוע אם הדפדפן קשור לפנייה.'],['״אפשר לבדוק אם התקלה בשכבה 5?״','זיהוי שכבה אינו תפקיד המשתמשים. עדיף לשאול מה רואים ומה עשו.']]},
 {n:5,s:'בבוקר נכנסתי ועבדתי כרגיל. אחרי הפסקה חזרתי והופיעה הודעה שהכניסה פגה.',q:'איזה צמד מברר את רצף השימוש?',a:1,o:[['״באיזה קידוד נפתח הדף?״ כדי לברר מדוע הכניסה פגה.','קידוד קשור לפירוש תווים. לא תואר כאן שיבוש תווים.'],['״אחרי כמה זמן ללא שימוש זה קרה, והאם כניסה מחדש מאפשרת להמשיך?״ כדי לברר את תנאי ההפסקה והחידוש.','התשובה מוסיפה מידע על רצף השימוש. ייתכן שמדובר במדיניות תקינה, ואין כאן הוכחה לתקלה בשכבה 5.'],['״אפשר לאשר ששכבה 5 התקלקלה?״ כדי לסיים את האבחון.','אין עדיין בסיס לאבחנה. עדיף לבקש עובדות על השימוש.']]},
@@ -325,16 +460,17 @@ c.fillStyle='#fff';c.fillRect(100,110,230,122);c.strokeStyle='#e0452f';c.lineWid
 c.fillStyle='#2b2f5c';c.fillRect(150,188,130,9);c.fillRect(170,206,90,9)})();
 const GW=48,GH=32,cells=(()=>{const d=shot.getContext('2d').getImageData(0,0,480,320).data,o=[];for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){let i=((y*10+5)*480+x*10+5)*4;o.push({x,y,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,a:Math.random()*6.28,r:.4+Math.random(),b:Math.random()<.5?'0':'1'})}return o})();
 /* ---------- sound: everything is synthesized; put file paths here to replace ---------- */
-const AUDIO={background:'',finish:''};
-const Snd=(()=>{let ac,master,bg,noise,on=true,timer,el,ride;try{on=localStorage.getItem('bts-snd')!=='0'}catch(e){}
+/* background music and finish jingle: generated with Stable Audio (stableaudio.com), free plan */
+const AUDIO={background:'audio/bg.mp4',finish:'audio/finish.mp4'};
+const Snd=(()=>{let ac,master,bg,noise,on=true,mus=true,timer,el,ride;try{on=localStorage.getItem('bts-snd')!=='0';mus=localStorage.getItem('bts-mus')!=='0'}catch(e){}
  const now=()=>ac.currentTime;
  function tone(f,t,d,v,type='sine',out=master,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.03,d*.2));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
  function pad(f,t,d,v){const o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*1.004;lp.type='lowpass';lp.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);o2.connect(lp);lp.connect(g).connect(bg);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d)}
  function whoosh(t,d,v,hi,out){const b=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();b.buffer=noise;b.loop=true;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(hi,t+d*.7);f.frequency.exponentialRampToValueAtTime(220,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.65);g.gain.exponentialRampToValueAtTime(.0001,t+d);b.connect(f).connect(g).connect(out);b.start(t);b.stop(t+d)}
  const CH=[[110,164.8,220],[87.3,130.8,220],[98,146.8,196],[82.4,123.5,196]],PL=[440,523.3,587.3,659.3,784,880];let step=0;
- function bar(){if(!on||document.hidden)return;const t=now()+.05;CH[step++%4].forEach(f=>pad(f,t,11,.09));for(let i=0;i<3;i++)if(Math.random()<.6)tone(pick(PL),t+1+Math.random()*6,1.8,.018,'sine',bg)}
- function start(){if(AUDIO.background){if(!el){el=new Audio(AUDIO.background);el.loop=true;el.volume=.25}el.play().catch(()=>{})}else if(!timer){bar();timer=setInterval(bar,7500)}}
- function unlock(){if(!on)return;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);bg=ac.createGain();bg.gain.value=.55;bg.connect(master);noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ function bar(){if(!mus||document.hidden)return;const t=now()+.05;CH[step++%4].forEach(f=>pad(f,t,11,.09));for(let i=0;i<3;i++)if(Math.random()<.6)tone(pick(PL),t+1+Math.random()*6,1.8,.018,'sine',bg)}
+ function start(){if(!mus)return;if(AUDIO.background){if(!el){el=new Audio(AUDIO.background);el.loop=true}el.volume=ducked?DUCKV:BGV;el.play().catch(()=>{})}else if(!timer){bar();timer=setInterval(bar,7500)}}
+ function unlock(){if(!on&&!mus)return;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);bg=ac.createGain();bg.gain.value=.55;bg.connect(master);noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   ac.resume();start()}
  let lastNo=-9;
  const FX={tap:t=>tone(320,t,.09,.06),
@@ -352,13 +488,17 @@ const Snd=(()=>{let ac,master,bg,noise,on=true,timer,el,ride;try{on=localStorage
   if(n===5){tone(329.6,t+1,2.4,.08,'sine',ride);tone(493.9,t+2.1,2.2,.08,'sine',ride)}
   bg.gain.setTargetAtTime(.2,t,.2);bg.gain.setTargetAtTime(.55,t+d,.6)}
  function stopRide(){if(ride){const x=ride;ride=null;x.gain.setTargetAtTime(0,now(),.12);setTimeout(()=>x.disconnect(),900)}}
- function paint(){const b=$('#snd-toggle');b.setAttribute('aria-pressed',on);b.textContent=on?'צליל פועל':'צליל כבוי'}
- function toggle(){on=!on;try{localStorage.setItem('bts-snd',on?'1':'0')}catch(e){}paint();if(on){unlock();if(ac){bg.gain.cancelScheduledValues(0);bg.gain.value=.55}}else{if(ac)ac.suspend();clearInterval(timer);timer=0;if(el)el.pause()}}
- document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;if(document.hidden){ac.suspend();if(el)el.pause()}else{ac.resume();if(el)el.play().catch(()=>{})}});
- $('#snd-toggle').onclick=e=>{e.stopPropagation();toggle()};paint();
- document.addEventListener('click',e=>{if(e.target.closest('#snd-toggle'))return;unlock();if(e.target.closest('button'))play('tap')},true);
- function duck(x){if(ac&&bg)bg.gain.setTargetAtTime(x?.12:.55,now(),.3);if(el)el.volume=x?.06:.25}
- return{play,portal,stopRide,duck,state:()=>({on,ctx:ac&&ac.state,timer:!!timer})}})();
+ function paint(){const b=$('#snd-toggle'),m=$('#mus-toggle');b.setAttribute('aria-pressed',on);b.textContent=on?'🔊 צלילים':'🔇 צלילים';b.setAttribute('aria-label',on?'צלילי האתר פועלים. לחיצה להשתקה':'צלילי האתר מושתקים. לחיצה להפעלה');m.setAttribute('aria-pressed',mus);m.textContent=mus?'♪ מוזיקה':'♪ מוזיקה כבויה';m.setAttribute('aria-label',mus?'מוזיקת רקע פועלת. לחיצה להשתקה':'מוזיקת רקע כבויה. לחיצה להפעלה')}
+ const stopMusic=()=>{clearInterval(timer);timer=0;if(el)el.pause()};
+ function toggle(){on=!on;try{localStorage.setItem('bts-snd',on?'1':'0')}catch(e){}paint();if(on)unlock();else{stopRide();if(!mus&&ac)ac.suspend()}document.dispatchEvent(new CustomEvent('sndchange'))}
+ function toggleMus(){mus=!mus;try{localStorage.setItem('bts-mus',mus?'1':'0')}catch(e){}paint();if(mus){unlock();if(ac){bg.gain.cancelScheduledValues(0);bg.gain.value=.55}}else{stopMusic();if(!on&&ac)ac.suspend()}}
+ document.addEventListener('visibilitychange',()=>{if(!ac||(!on&&!mus))return;if(document.hidden){ac.suspend();if(el)el.pause()}else{ac.resume();if(el&&mus)el.play().catch(()=>{})}});
+ $('#snd-toggle').onclick=e=>{e.stopPropagation();toggle()};$('#mus-toggle').onclick=e=>{e.stopPropagation();toggleMus()};paint();
+ document.addEventListener('click',e=>{if(e.target.closest('#snd-toggle,#mus-toggle'))return;unlock();if(e.target.closest('button'))play('tap')},true);
+ let ducked=false,fadeT=0;const BGV=.25,DUCKV=.035;
+ function fadeEl(to){if(!el)return;clearInterval(fadeT);const from=el.volume,t0=performance.now(),d=450;fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/d);el.volume=from+(to-from)*k;if(k>=1)clearInterval(fadeT)},30)}
+ function duck(x){ducked=!!x;if(ac&&bg)bg.gain.setTargetAtTime(x?.08:.55,now(),.25);fadeEl(x?DUCKV:BGV)}
+ return{play,portal,stopRide,duck,state:()=>({on,mus,ctx:ac&&ac.state,timer:!!timer})}})();
 /* ---------- canvas helpers ---------- */
 function fit(cv){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]}
 function txt(c,s,x,y,z,col='#f1f2ff',w=700,ltr){c.font=`${w} ${z}px Rubik,Arial`;c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.direction=ltr?'ltr':'rtl';c.fillText(s,x,y)}
@@ -422,22 +562,27 @@ const FILM={
  if(i===2){const cut=p>.28&&p<.55;line(1,cut);const sx=lerp(a,b,.55);c.fillStyle=COL[0];c.beginPath();c.arc(sx,y,10,0,7);c.fill();txt(c,'נקודת סנכרון',sx,y+38,16,COL[0]);const u=p<.28?p/.28*.7:p<.55?.7:lerp(.55,1,seg(p,.55,.95));if(!cut)chunk(u,2);else txt(c,'הפרעה',w/2,y-50,22,'#ffb3a1')}
  if(i===3){line(1-ease(seg(p,.25,.8)));if(p>.75)txt(c,'השיחה הסתיימה',w/2,y-46,22,k)}}};
 /* narrated films: the voice is the clock; add an entry per layer once its recording exists */
+let voiceOn=true;try{voiceOn=localStorage.getItem('bts-voice')!=='0'}catch(e){}
+const PIC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',again:'<svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>'};
+function setPlayBtn(b,label){b.setAttribute('aria-label',label);b.title=label;b.innerHTML=PIC[label==='השהיה'?'pause':label==='צפייה חוזרת'?'again':'play']}
 const VOICE={7:{src:'audio/layer7.mp4',total:26.31,starts:[0,6.9,15.4,20.9],cues:[[0,'שולחים פנייה עם צילום מסך.'],[2.3,'לוחצים על שליחה.'],[3.9,'מכאן, שכבת היישום מתחילה לעבוד.'],[6.9,'אבל לאן שולחים?'],[8.8,'DNS מתרגם את שם השרת לכתובת.'],[12,'בלי זה, הבקשה לא יודעת לאן ללכת.'],[15.4,'עכשיו הבקשה יוצאת.'],[17.1,'היא כתובה לפי כללים מוסכמים: פרוטוקול HTTP.'],[20.9,'והשרת עונה.'],[22.4,'גם הודעת שגיאה היא תשובה.'],[24.3,'היא אומרת לנו מה השתבש.']]},
 5:{src:'audio/layer5.mp4',total:22.95,starts:[0,4.1,9.2,17.2],cues:[[0,'שכבת השיחה פותחת מסגרת.'],[2.15,'שני יישומים מתחילים לדבר.'],[4.1,'לאורך השיחה, היא מתאמת את חילופי המידע.'],[7.3,'מי מדבר, ומתי.'],[9.2,'ואם יש הפרעה?'],[10.6,'נקודת סנכרון יכולה לעזור.'],[12.8,'ממשיכים מאותה נקודה, ולא מההתחלה.'],[15.35,'אם המערכת תומכת בכך.'],[17.2,'ובסוף, השיחה נסגרת בצורה מסודרת.'],[20.8,'שני הצדדים יודעים שהיא הסתיימה.']]},
 6:{src:'audio/layer6.mp4',total:25.96,starts:[0,7,13.2,18.75],cues:[[0,'התמונה בנויה מפיקסלים.'],[2.2,'אלה נקודות צבע קטנות.'],[4.1,'המחשב שומר כל נקודה כמספרים.'],[7,'עכשיו מגיעה הדחיסה.'],[8.9,'היא מקטינה את נפח הנתונים. כך יש פחות מידע להעביר.'],[13.2,'הצפנה עושה משהו אחר.'],[14.9,'היא מגינה על התוכן.'],[16.5,'בלי מפתח, אי אפשר לקרוא אותו.'],[18.75,'ובצד השני?'],[19.85,'הכול קורה בסדר הפוך: פענוח, פריסה ופירוש.'],[24.1,'והתמונה מוצגת.']]}};
-function film(n){const el=$('#film'),cv=$('canvas',el),cp=$('.capt',el),bar=$('.bar span',el),bt=$('#play'),V=VOICE[n],ST=V?V.starts:[0,7,14,21],TOT=V?V.total:28,CU=V?V.cues:ST.map((x,i)=>[x,L[n].film[i]]);let t=0,run=false,last=0,live=true,scene=-1,au=null,useAu=false,url='',drag=false;const sk=$('.seek',el),tm=$('.tm',el),seen=new Set(),fmt=x=>(x/60|0)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function film(n){const el=$('#film'),cv=$('canvas',el),cp=$('.capt',el),bar=$('.bar span',el),bt=$('#play'),V=VOICE[n],ST=V?V.starts:[0,7,14,21],TOT=V?V.total:28,CU=V?V.cues:ST.map((x,i)=>[x,L[n].film[i]]);let t=0,run=false,last=0,live=true,scene=-1,au=null,useAu=false,url='',drag=false;const setBt=l=>setPlayBtn(bt,l);setBt('צפייה בסרטון');const sk=$('.seek',el),tm=$('.tm',el),seen=new Set(),fmt=x=>(x/60|0)+':'+String(Math.floor(x%60)).padStart(2,'0');
  if(V){au=new Audio();au.preload='auto';fetch(V.src).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>{url=URL.createObjectURL(b);au.src=url;if(run&&useAu){au.currentTime=t;au.play().catch(()=>{})}}).catch(()=>{au.src=V.src;if(run&&useAu)au.play().catch(()=>{useAu=false;last=performance.now()})});au.onended=()=>{if(useAu)end()};au.onerror=()=>{useAu=false}}
- const end=()=>{if(!run)return;run=false;t=TOT;bt.textContent='צפייה חוזרת';Snd.duck(false);if(seen.size>=Math.floor(TOT*.85)||S.done['film-'+n])finish('film-'+n);else toast('כדי להמשיך, יש לצפות ברוב הסרטון ולא רק לדלג לסוף.')};
- const stop=()=>{run=false;if(au)au.pause();Snd.duck(false);bt.textContent='המשך צפייה'};
+ const end=()=>{if(!run)return;run=false;t=TOT;setBt('צפייה חוזרת');Snd.duck(false);if(seen.size>=Math.floor(TOT*.85)||S.done['film-'+n])finish('film-'+n);else toast('כדי להמשיך, יש לצפות ברוב הסרטון ולא רק לדלג לסוף.')};
+ const stop=()=>{run=false;if(au)au.pause();Snd.duck(false);setBt('המשך צפייה')};
  const draw=()=>{const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);let i=0;while(i<3&&t>=ST[i+1])i++;const e=i<3?ST[i+1]:TOT;FILM[n](c,w,h,i,clamp((t-ST[i])/(e-ST[i])));bar.style.width=t/TOT*100+'%';$('i',sk).style.insetInlineStart=t/TOT*100+'%';sk.setAttribute('aria-valuenow',Math.round(t));sk.setAttribute('aria-valuetext',fmt(t)+' מתוך '+fmt(Math.round(TOT)));tm.textContent=fmt(t>=TOT?Math.round(TOT):t)+' / '+fmt(Math.round(TOT));let k=0;while(k<CU.length-1&&t>=CU[k+1][0])k++;if(cp.dataset.i!=k){cp.dataset.i=k;cp.textContent=CU[k][1]}if(i!==scene){scene=i;if(run&&!V)Snd.play('scene')}};
- const tick=now=>{if(!live)return;if(run){if(!drag)seen.add(t|0);if(useAu&&au){if(!drag)t=Math.min(TOT,au.currentTime);au.muted=!Snd.state().on}else{t=Math.min(TOT,t+Math.min(1,(now-last)/1000));if(t>=TOT)end()}}last=now;draw();requestAnimationFrame(tick)};
- bt.onclick=()=>{if(run){stop();return}if(t>=TOT){t=0;scene=-1}run=true;last=performance.now();bt.textContent='השהיה';if(au){useAu=true;au.muted=!Snd.state().on;Snd.duck(true);if(au.src){if(Math.abs(au.currentTime-t)>.3)au.currentTime=t;au.play().catch(()=>{useAu=false;last=performance.now()})}}};
- const seekTo=x=>{t=clamp(x)*TOT;if(au&&au.src){try{au.currentTime=Math.min(t,TOT-.05)}catch(e){}}if(!run)bt.textContent=t>=TOT?'צפייה חוזרת':t>0?'המשך צפייה':'צפייה בסרטון';let i=0;while(i<3&&t>=ST[i+1])i++;scene=i};
+ const tick=now=>{if(!live)return;if(run){if(!drag)seen.add(t|0);if(useAu&&au){if(!drag)t=Math.min(TOT,au.currentTime);au.muted=!voiceOn}else{t=Math.min(TOT,t+Math.min(1,(now-last)/1000));if(t>=TOT)end()}}last=now;draw();requestAnimationFrame(tick)};
+ bt.onclick=()=>{if(run){stop();return}if(t>=TOT){t=0;scene=-1}run=true;last=performance.now();setBt('השהיה');if(au){useAu=true;au.muted=!voiceOn;Snd.duck(voiceOn);if(au.src){if(Math.abs(au.currentTime-t)>.3)au.currentTime=t;au.play().catch(()=>{useAu=false;last=performance.now()})}}};
+ const seekTo=x=>{t=clamp(x)*TOT;if(au&&au.src){try{au.currentTime=Math.min(t,TOT-.05)}catch(e){}}if(!run)setBt(t>=TOT?'צפייה חוזרת':t>0?'המשך צפייה':'צפייה בסרטון');let i=0;while(i<3&&t>=ST[i+1])i++;scene=i};
  const frac=e=>{const b=sk.getBoundingClientRect();return getComputedStyle(sk).direction==='rtl'?(b.right-e.clientX)/b.width:(e.clientX-b.left)/b.width};
  sk.onpointerdown=e=>{drag=true;sk.classList.add('drag');sk.setPointerCapture(e.pointerId);seekTo(frac(e))};
  sk.onpointermove=e=>{if(drag)seekTo(frac(e))};
  sk.onpointerup=sk.onpointercancel=e=>{if(!drag)return;drag=false;sk.classList.remove('drag');seekTo(frac(e))};
  sk.onkeydown=e=>{const rtl=getComputedStyle(sk).direction==='rtl',k=e.key,d={ArrowLeft:rtl?5:-5,ArrowRight:rtl?-5:5,ArrowUp:5,ArrowDown:-5}[k];if(d!==undefined){seekTo((t+d)/TOT);e.preventDefault()}else if(k==='Home'){seekTo(0);e.preventDefault()}else if(k==='End'){seekTo(1);e.preventDefault()}};
+ const vb=$('#vmute',el),vpaint=()=>{if(!vb)return;vb.setAttribute('aria-pressed',voiceOn);vb.setAttribute('aria-label',voiceOn?'השתקת הקריינות':'הפעלת הקריינות');vb.title=voiceOn?'השתקת הקריינות':'הפעלת הקריינות';vb.innerHTML=voiceOn?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>'};
+ if(vb){vpaint();vb.onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('bts-voice',voiceOn?'1':'0')}catch(e){}if(au)au.muted=!voiceOn;if(run&&useAu)Snd.duck(voiceOn);vpaint()}}
  const hid=()=>{if(document.hidden&&run)stop()};document.addEventListener('visibilitychange',hid);
  loops.push(()=>{live=false;run=false;if(au)au.pause();if(url)URL.revokeObjectURL(url);Snd.duck(false);document.removeEventListener('visibilitychange',hid)});requestAnimationFrame(tick)}
 /* ---------- practice components ---------- */
@@ -449,33 +594,58 @@ function quiz(id,q){const r=$(`[data-quiz="${id}"]`),O=$$('.opt',r),ck=$('[data-
  const win=(i,p)=>{out.innerHTML=fb(true,q.o[i][1]);O.forEach((o,j)=>{o.disabled=true;o.setAttribute('aria-checked',j===i)});ck.hidden=sh.hidden=true;finish(id);if(p)score(id,p)};
  O.forEach((o,i)=>o.onclick=()=>{s=i;O.forEach((x,j)=>x.setAttribute('aria-checked',j===i));ck.disabled=false;out.innerHTML=''});
  ck.onclick=()=>{if(s===q.a)win(s,miss?(miss>1?1:2):3);else{miss++;out.innerHTML=fb(false,q.o[s][1]);sh.hidden=false}};sh.onclick=()=>{win(q.a,1);out.innerHTML=`<div class="fb ok"><strong>התשובה המתאימה</strong>${q.o[q.a][1]}</div>`};if(S.done[id])win(q.a)}
-function matchHTML(id){const m=M[id];return`<div class="opts" data-match="${id}">${m.rows.map((r,i)=>`<div class="mrow"><label for="${id}${i}">${r[0]}</label><select id="${id}${i}"><option value="">בחירה</option>${m.opts.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select><div class="slot" role="status" style="grid-column:1/-1"></div></div>`).join('')}<div class="row"><button class="btn soft" data-check disabled>בדיקת התאמות</button><button class="btn soft" data-show hidden>הצגת ההתאמה הנכונה</button></div><div class="out" role="status"></div></div>`}
-function match(id){const m=M[id],r=$(`[data-match="${id}"]`),E=$$('select',r),SL=$$('.slot',r),ck=$('[data-check]',r),sh=$('[data-show]',r);let showed=false,restore=false;
- const go=()=>{let all=true;E.forEach((e,i)=>{const ok=+e.value===m.rows[i][1];if(ok)e.disabled=true;else{all=false;if(e.value!=='')miss(id)}SL[i].innerHTML=fb(ok,ok?m.rows[i][2]:m.hint[m.rows[i][1]])});if(all){$('.out',r).innerHTML=`<div class="fb ok"><strong>${m.win}</strong></div>`;ck.hidden=sh.hidden=true;finish(id);if(!restore)award(id,gamePts(id,showed))}else sh.hidden=false};
- E.forEach((e,i)=>e.onchange=()=>{SL[i].innerHTML='';ck.disabled=E.some(x=>x.value==='')});ck.onclick=go;sh.onclick=()=>{showed=true;E.forEach((e,i)=>e.value=m.rows[i][1]);go()};if(S.done[id]){restore=true;sh.onclick()}}
+function matchHTML(id){const m=M[id];return`<div class="dm" data-match="${id}"><div class="drows">${m.rows.map((r,i)=>`<div class="drow"><label class="dlab" for="${id}${i}">${r[0]}</label><div class="selw"><select class="msel" id="${id}${i}"><option value="">בחירה…</option>${m.opts.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div><div class="sfb" role="status"></div></div>`).join('')}</div><div class="out" role="status"></div><div class="row"><button class="btn soft" data-check disabled>בדיקה</button><button class="btn soft" data-show hidden>הצגת ההתאמה הנכונה</button></div></div>`}
+function ddSelect(sel){const w=sel.parentElement,id=sel.id;sel.id=id+'-n';sel.hidden=true;sel.tabIndex=-1;
+ const b=document.createElement('button');b.type='button';b.id=id;b.className='msel dd';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+ const L=document.createElement('ul');L.className='ddl';L.setAttribute('role','listbox');L.hidden=true;L.id=id+'-l';b.setAttribute('aria-controls',L.id);w.append(b,L);
+ const items=()=>[...L.children],en=()=>items().filter(li=>li.getAttribute('aria-disabled')!=='true');
+ const close=f=>{L.hidden=true;b.setAttribute('aria-expanded','false');w.classList.remove('open');document.removeEventListener('pointerdown',out,true);if(f)b.focus()};
+ const out=e=>{if(!w.contains(e.target))close()};
+ const open=()=>{if(b.disabled)return;L.innerHTML=[...sel.options].filter(o=>o.value!=='').map(o=>`<li role="option" tabindex="-1" data-v="${o.value}" aria-selected="${sel.value===o.value}" aria-disabled="${o.disabled}">${o.text}</li>`).join('');L.hidden=false;b.setAttribute('aria-expanded','true');w.classList.add('open');document.addEventListener('pointerdown',out,true);const f=en().find(li=>li.getAttribute('aria-selected')==='true')||en()[0];if(f)f.focus()};
+ const choose=li=>{if(!li||li.getAttribute('aria-disabled')==='true')return;sel.value=li.dataset.v;sel.dispatchEvent(new Event('change'));close(true)};
+ b.onclick=()=>L.hidden?open():close();
+ b.onkeydown=e=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){e.preventDefault();open()}};
+ L.onclick=e=>choose(e.target.closest('li'));
+ L.onkeydown=e=>{const E=en(),i=E.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(E[i+1]||E[0]).focus()}else if(e.key==='ArrowUp'){e.preventDefault();(E[i-1]||E[E.length-1]).focus()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(document.activeElement)}else if(e.key==='Escape'){e.preventDefault();close(true)}else if(e.key==='Tab')close()};
+ return()=>{const o=sel.options[sel.selectedIndex];b.textContent=sel.value===''?'בחירה…':o.text;b.disabled=sel.disabled;b.className='msel dd'+(sel.value!==''?' filled':'')+(sel.classList.contains('ok')?' ok':'')}}
+function match(id){const m=M[id],r=$(`[data-match="${id}"]`),E=$$('select',r),F=$$('.sfb',r),ck=$('[data-check]',r),sh=$('[data-show]',r);let showed=false,restore=false;const RF=E.map(ddSelect);
+ const sync=()=>{const used=E.map(e=>e.value);E.forEach((e,i)=>{[...e.options].forEach(o=>{if(o.value==='')return;o.disabled=used.some((u,k)=>k!==i&&u===o.value)});e.classList.toggle('filled',e.value!=='')});ck.disabled=E.some(e=>e.value==='');RF.forEach(f=>f())};
+ const go=()=>{let all=true;E.forEach((e,i)=>{const ok=+e.value===m.rows[i][1]&&e.value!=='';if(ok){e.disabled=true;e.classList.add('ok')}else{all=false;if(e.value!=='')miss(id);e.value=''}F[i].innerHTML=fb(ok,ok?m.rows[i][2]:m.hint[m.rows[i][1]])});sync();if(all){$('.out',r).innerHTML=`<div class="fb ok"><strong>${m.win}</strong></div>`;ck.hidden=sh.hidden=true;finish(id);if(!restore)award(id,gamePts(id,showed))}else sh.hidden=false};
+ E.forEach((e,i)=>e.onchange=()=>{F[i].innerHTML='';sync()});ck.onclick=go;sh.onclick=()=>{showed=true;E.forEach((e,i)=>e.value=String(m.rows[i][1]));go()};sync();if(S.done[id]){restore=true;sh.onclick()}}
 const NAMES='נועה לוי · 1042 · עידו כהן · 2210',BYTES=new TextEncoder().encode(NAMES),ENC=[['windows-1252','Windows-1252'],['windows-1255','Windows-1255'],['utf-8','UTF-8']];
-const g6HTML=`<p class="mut">הקובץ נוצר ב־UTF-8 ונפתח בקידוד אחר. יש למצוא את קידוד הקריאה שמחזיר את השמות.</p><div class="sample" id="smp" dir="auto"></div><div class="row">${ENC.map((e,i)=>`<button class="opt" data-enc="${i}" aria-pressed="${i===0}" dir="ltr">${e[1]}</button>`).join('')}</div><div class="out" id="g6o" role="status"></div>`;
+const g6HTML=`<p class="mut">קובץ שהגיע במייל נפתח, אבל השמות לא קריאים. אפשר לנסות קידודי תצוגה שונים ולמצוא את זה שמחזיר את השמות.</p><div class="mail"><div class="crm-win"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><span>דואר נכנס</span></div><div class="mail-head"><div><span>מאת</span><b>ספק הנתונים</b></div><div><span>נושא</span><b>דוח לקוחות חודשי</b></div><span class="att">📎 לקוחות.csv</span></div><div class="mail-body"><p>שלום, מצורף הדוח. השמות שמופיעים בו:</p><div class="sample" id="smp" dir="auto"></div></div><div class="mail-enc"><span>קידוד התצוגה:</span>${ENC.map((e,i)=>`<button class="encb" data-enc="${i}" aria-pressed="${i===0}" dir="ltr">${e[1]}</button>`).join('')}</div></div><div class="out" id="g6o" role="status"></div>`;
 function g6(){const B=$$('[data-enc]');const set=i=>{B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#smp').textContent=new TextDecoder(ENC[i][0]).decode(BYTES)};set(S.done.g6?2:0);if(S.done.g6)$('#g6o').innerHTML=fb(true,'קידוד הקריאה תואם לקידוד היצירה.');
  B.forEach((b,i)=>b.onclick=()=>{set(i);if(i===2){$('#g6o').innerHTML=fb(true,'קידוד הקריאה תואם לקידוד היצירה, והשמות חזרו. הנתונים לא השתנו, רק הפירוש שלהם.');if(!S.done.g6){finish('g6');award('g6',gamePts('g6'))}}else{miss('g6');$('#g6o').innerHTML=fb(false,'אותם נתונים, פירוש אחר. המספרים נשארו תקינים והאותיות לא. כדאי להתאים לקידוד שבו הקובץ נוצר.')}})}
 const STEPS=['שני היישומים פותחים שיחה','חלקי צילום המסך עוברים בתיאום','החיבור נקטע וחוזר, והמערכת ממשיכה מנקודת סנכרון','השיחה נסגרת בצורה מסודרת'],MIX=[2,0,3,1];
-const g5HTML=`<p class="mut">המערכת בדוגמה תומכת בנקודות סנכרון. יש ללחוץ על השלבים לפי הסדר, מהראשון לאחרון.</p><div class="opts">${MIX.map(i=>`<button class="opt" data-st="${i}" aria-pressed="false">${STEPS[i]}</button>`).join('')}</div><div class="out" id="g5o" role="status"></div>`;
-function g5(){let k=0;const B=$$('[data-st]'),HT=['לפני שמחליפים מידע צריך לפתוח שיחה.','השיחה פתוחה. עכשיו המידע מתחיל לעבור.','באמצע ההעברה קרתה הפרעה.','נשאר רק לסגור.'];const on=b=>{b.setAttribute('aria-pressed',true);b.disabled=true;b.textContent=(+b.dataset.st+1)+'. '+STEPS[b.dataset.st]};
- const w=rs=>{$('#g5o').innerHTML=fb(true,'הקמה, ניהול, חידוש וסיום. כך מתנהלת שיחה בין יישומים.');finish('g5');if(!rs)award('g5',gamePts('g5'))};
- B.forEach(b=>b.onclick=()=>{if(+b.dataset.st===k){on(b);k++;$('#g5o').innerHTML='';if(k===4)w()}else{miss('g5');$('#g5o').innerHTML=fb(false,HT[k])}});if(S.done.g5){B.forEach(on);w(true)}}
+const g5HTML=`<p class="mut">המערכת בדוגמה תומכת בנקודות סנכרון. יש ללחוץ על השלבים לפי הסדר, מהראשון לאחרון, ואז ללחוץ על בדיקה. לחיצה נוספת על שלב מבטלת אותו.</p><div class="opts">${MIX.map(i=>`<button class="opt" data-st="${i}" aria-pressed="false">${STEPS[i]}</button>`).join('')}</div><div class="row"><button class="btn soft" id="g5c" data-check disabled>בדיקה</button></div><div class="out" id="g5o" role="status"></div>`;
+function g5(){let pick=[],lock=0;const B=$$('[data-st]'),ck=$('#g5c'),HT=['לפני שמחליפים מידע צריך לפתוח שיחה.','השיחה פתוחה. עכשיו המידע מתחיל לעבור.','באמצע ההעברה קרתה הפרעה.','נשאר רק לסגור.'];
+ const paint=()=>{B.forEach(b=>{const st=+b.dataset.st,at=pick.indexOf(st);b.setAttribute('aria-pressed',at>=0);b.textContent=(at>=0?(at+1)+'. ':'')+STEPS[st];b.disabled=at>=0&&at<lock});ck.disabled=pick.length<4};
+ const w=rs=>{pick=[0,1,2,3];lock=4;paint();ck.hidden=true;$('#g5o').innerHTML=fb(true,'הקמה, ניהול, חידוש וסיום. כך מתנהלת שיחה בין יישומים.');finish('g5');if(!rs)award('g5',gamePts('g5'))};
+ B.forEach(b=>b.onclick=()=>{const st=+b.dataset.st,at=pick.indexOf(st);if(at>=0){if(at>=lock)pick.splice(at,1)}else if(pick.length<4)pick.push(st);$('#g5o').innerHTML='';paint()});
+ ck.onclick=()=>{const bad=pick.findIndex((st,i)=>st!==i);if(bad<0){w();return}miss('g5');lock=bad;pick=pick.slice(0,bad);paint();$('#g5o').innerHTML=fb(false,(bad?(bad===1?'השלב הראשון נכון ונשאר במקום. ':'השלבים הראשונים נכונים ונשארו במקום. '):'')+HT[bad])};
+ paint();if(S.done.g5)w(true)}
 /* ---------- basics ---------- */
 const TOWER=[[7,'יישום','שירותי תקשורת ליישומים, למשל בקשת דף.'],[6,'ייצוג','צורת הנתונים: קידוד, דחיסה והצפנה.'],[5,'שיחה','הקמה, ניהול וסיום של שיחה בין יישומים.'],[4,'תעבורה','העברת נתונים בין התוכנות שבשני הקצוות.'],[3,'רשת','מציאת דרך בין רשתות שונות.'],[2,'קישור נתונים','העברה בין רכיבים סמוכים באותה רשת.'],[1,'פיזית','האותות עצמם: חשמל, אור או גלי רדיו.']];
+const TWX={7:['השכבה הקרובה ביותר למשתמש. היא מספקת ליישומים, כמו דפדפן או תוכנת דואר, את שירותי התקשורת שהם צריכים: לבקש דף, לשלוח מייל או לברר כתובת של שרת. פרוטוקולים מוכרים בשכבה הזו הם <bdi>HTTP</bdi> לדפים, <bdi>SMTP</bdi> לדואר, וגם <bdi>DNS</bdi> לאיתור כתובות.','הדפדפן מבקש משרת הפניות את דף הכניסה למערכת.'],
+6:['דואגת שהמידע יגיע בצורה ששני הצדדים מבינים באותו אופן. היא מטפלת בקידוד של תווים, בדחיסה שמקטינה את הנתונים ובהצפנה שמגינה עליהם.','קובץ עם שמות בעברית נפתח בקידוד אחר, והשמות מופיעים כסימנים לא קריאים.'],
+5:['פותחת שיחה בין שני יישומים, מתאמת אותה לאורך הדרך וסוגרת אותה בצורה מסודרת. בחלק מהמערכות היא גם עוזרת להמשיך מנקודת סנכרון אחרי הפרעה.','משתמש חוזר מהפסקה ומגלה שהכניסה פגה, כי השיחה נסגרה אחרי זמן ללא פעילות.'],
+4:['מעבירה את הנתונים בין התוכנות שבשני הקצוות. היא מחלקת אותם לחלקים, ובחלק מהמקרים גם מוודאת שכל החלקים הגיעו ובסדר הנכון.','קובץ גדול מגיע שלם, גם אם חלק מהחבילות בדרך אבדו ונשלחו שוב.'],
+3:['מוצאת דרך לנתונים בין רשתות שונות, לפי כתובות לוגיות כמו כתובות IP.','נתב מעביר את הבקשה מהרשת של הארגון אל האינטרנט ובחזרה.'],
+2:['מעבירה נתונים בין רכיבים סמוכים באותה רשת, ומזהה אותם לפי כתובות פיזיות.','המחשב שולח נתונים לנתב שבמשרד דרך כבל או Wi‑Fi.'],
+1:['האותות עצמם שעוברים בתווך: זרם חשמלי בכבל, אור בסיב אופטי או גלי רדיו באוויר.','כבל רשת מנותק או קליטת Wi‑Fi חלשה, ושום דבר לא עובר.']};
 const QB={c:'אפשר להיעזר בהסברים שלמעלה.',q:'צילום מסך יוצא מהמחשב אל שרת הפניות. באיזה סדר עוברים על השכבות בצד השולח?',a:0,o:[['מלמעלה למטה: 7, 6, 5 והלאה עד 1.','בצד השולח יורדים מ־7 ל־1. בצד המקבל עולים מ־1 ל־7.'],['מלמטה למעלה: 1, 2, 3 והלאה עד 7.','זה הסדר בצד המקבל. השליחה מתחילה ביישום, ולכן בצד השולח מתחילים מ־7.'],['אין קשר בין השכבות, וכל אחת עובדת לבד.','כל שכבה מספקת שירות לשכבה שמעליה ונעזרת בזו שמתחתיה.']]};
 const BS=[
-['מי מדבר עם מי?','כשפותחים מערכת בדפדפן, שני מחשבים מתקשרים. <b>לקוח</b> הוא הצד שמבקש שירות. <b>שרת</b> הוא הצד שמספק אותו.',`<div class="duo"><div class="box" style="--c:${COL[7]}"><b>לקוח</b><span>הדפדפן במחשב</span></div><div class="duoa"><span>בקשה ←</span><span>→ תשובה</span></div><div class="box" style="--c:${COL[5]}"><b>שרת</b><span>מערכת הפניות</span></div></div>`],
+['מי מדבר עם מי?','כשפותחים מערכת בדפדפן, שני מחשבים מתקשרים.<br><b>לקוח</b> הוא הצד שמבקש שירות. <b>שרת</b> הוא הצד שמספק אותו.',`<div class="duo"><div class="box" style="--c:${COL[7]}"><b>לקוח</b><span>הדפדפן במחשב</span></div><div class="duoa"><span>בקשה ←</span><span>→ תשובה</span></div><div class="box" style="--c:${COL[5]}"><b>שרת</b><span>מערכת הפניות</span></div></div>`],
 ['איך הם מבינים זה את זה?','<b>פרוטוקול</b> הוא אוסף כללים מוסכמים: אילו הודעות שולחים, ומה המשמעות שלהן. כמו בבית קפה, שיש בו דרך מוכרת להזמין ולקבל תשובה.',`<div class="duo"><div class="box" style="--c:${COL[7]}"><b>״אפשר הפוך גדול?״</b><span>בקשה</span></div><div class="duoa"><span>כללים מוסכמים</span></div><div class="box" style="--c:${COL[5]}"><b>״בבקשה״ או ״נגמר״</b><span>תשובה</span></div></div>`],
-['מהו מודל OSI?','תקשורת כוללת הרבה תפקידים. <b>OSI</b> מסדר אותם בשבע <b>שכבות</b>. לחיצה על שכבה מציגה את תפקידה. אנחנו נתמקד ב־7, 6 ו־5.',`<div class="tower">${TOWER.map(t=>`<button class="opt" data-tw="${t[0]}" aria-pressed="false" style="--c:${COL[t[0]]||'#b3b8e2'}"><b class="tint">${t[0]}</b> ${t[1]}${t[0]<5?' <span class="mut">(להקשר)</span>':''}</button>`).join('')}</div><p class="lead" id="tw" role="status">המספור מתחיל מלמטה: 1 קרובה לכבל ולאות, ו־7 קרובה ליישום.</p>`],
-['למה מתחילים מ־7?','השכבות ממוספרות מלמטה למעלה, אבל שליחה מתחילה ביישום. לכן <b>בצד השולח יורדים מ־7 ל־1</b>, ו<b>בצד המקבל עולים מ־1 ל־7</b>.',`<canvas id="updown" role="img" aria-label="ההודעה יורדת מ־7 ל־1 בצד השולח ועולה מ־1 ל־7 בצד המקבל"></canvas>`],
+['מהו מודל OSI?','תקשורת כוללת הרבה תפקידים. <b>OSI</b> מסדר אותם בשבע <b>שכבות</b>. לחיצה על שכבה מציגה את תפקידה. אנחנו נתמקד ב־7, 6 ו־5.',`<div class="twwrap"><div class="tower" role="tablist" aria-orientation="vertical" aria-label="שבע השכבות">${TOWER.map(t=>`<button class="opt" role="tab" id="twt${t[0]}" aria-controls="tw" aria-selected="false" data-tw="${t[0]}" aria-pressed="false" style="--c:${COL[t[0]]||'#b3b8e2'}"><b class="tint">${t[0]}</b> ${t[1]}${t[0]<5?' <span class="mut">(להקשר)</span>':''}</button>`).join('')}</div><div class="twdef" id="tw" role="tabpanel"><p class="mut">לחיצה על שכבה מציגה כאן את התפקיד שלה.</p><p class="mut">המספור מתחיל מלמטה: 1 קרובה לכבל ולאות, ו־7 קרובה ליישום.</p></div></div>`],
+['למה מתחילים מ־7?','השכבות ממוספרות מלמטה למעלה, אבל שליחה מתחילה ביישום. לכן <b>בצד השולח יורדים מ־7 ל־1</b>, ו<b>בצד המקבל עולים מ־1 ל־7</b>.',`<canvas id="updown" role="img" aria-label="ההודעה יורדת מ־7 ל־1 בצד השולח ועולה מ־1 ל־7 בצד המקבל"></canvas><div class="row"><button class="btn soft" id="udp" aria-pressed="false">⏸ השהיה</button></div>`],
 ['שלוש השכבות שלנו','לכל שכבה שאלה משלה. השכבות הן <b>מפת תפקידים</b>: במערכת אמיתית תוכנה אחת יכולה למלא כמה מהם.',`<div class="three">${[[7,'איזה שירות מבקשים?'],[6,'באיזו צורה המידע מיוצג?'],[5,'איך השיחה מתנהלת?']].map(x=>`<div class="box" style="--c:${COL[x[0]]}">${ICON[x[0]].replace('<svg','<svg class="ic"')}<b>${x[0]} · ${NAME[x[0]]}</b><span>${x[1]}</span></div>`).join('')}</div>`]];
-const VIEWB=()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">לפני שיוצאים <span class="tint">לדרך</span></h1><p class="lead">חמישה רעיונות קצרים שיעזרו להבין את כל המסע. אין צורך בידע קודם.</p></section><section class="panel"><p class="mut" id="bn"></p><div id="bx" class="bx" aria-live="polite"></div><div class="row"><button class="btn" id="bnext">הבא</button><button class="btn soft" id="bprev">הקודם</button></div></section>${quizHTML('qb',QB)}${gateHTML('basics',NEXT.basics)}`,init(){let k=0,live=true;loops.push(()=>live=false);
+const VIEWB=()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">לפני שיוצאים <span class="tint">לדרך</span></h1><p class="lead">חמישה רעיונות קצרים שיעזרו להבין את כל המסע. אין צורך בידע קודם.</p></section><section class="panel"><p class="mut" id="bn"></p><div id="bx" class="bx" aria-live="polite"></div><div class="row bnav"><button class="btn back" id="bprev">→ הקודם</button><button class="btn" id="bnext">הבא ←</button></div></section><div class="jumpc"><button class="jumpb" data-jump aria-label="מעבר לתרגול בסוף העמוד">לתרגול<span class="ja" aria-hidden="true">↓</span></button></div><div id="practice">${quizHTML('qb',QB)}</div>${gateHTML('basics',NEXT.basics)}`,init(){let k=0,live=true,play=true,tp=0,lastT=0;loops.push(()=>live=false);
  const draw=()=>{$('#bn').textContent=`${k+1} מתוך ${BS.length}`;$('#bx').innerHTML=`<h2>${BS[k][0]}</h2><p class="lead">${BS[k][1]}</p>${BS[k][2]}`;$('#bprev').disabled=k===0;$('#bnext').hidden=k===BS.length-1;if(k===BS.length-1)finish('bsteps');
-  $$('[data-tw]').forEach(b=>b.onclick=()=>{$$('[data-tw]').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=TOWER.find(x=>x[0]==b.dataset.tw);$('#tw').textContent=`שכבה ${t[0]}, ${t[1]}: ${t[2]}`})};
+  const ud=$('#udp');if(ud)ud.onclick=()=>{play=!play;ud.setAttribute('aria-pressed',!play);ud.textContent=play?'⏸ השהיה':'▶ הפעלה'};
+  $$('[data-tw]').forEach(b=>b.onclick=()=>{$$('[data-tw]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$('#tw').setAttribute('aria-labelledby',b.id);const t=TOWER.find(x=>x[0]==b.dataset.tw);$('#tw').style.setProperty('--c',COL[t[0]]||'#b3b8e2');const x=TWX[t[0]];$('#tw').dataset.pos=t[0]===7?'first':t[0]===1?'last':'';$('#tw').innerHTML=`<span class="twn">${t[0]}</span><b>שכבת ${t[1]}${t[0]<5?' <span class="twc">להקשר</span>':''}</b><p class="tws">${t[2]}</p><p>${x[0]}</p><div class="twe"><span>דוגמה מהמוקד</span>${x[1]}</div>`});const tw7=$('[data-tw="7"]');if(tw7)tw7.click()};
  $('#bnext').onclick=()=>{k++;draw()};$('#bprev').onclick=()=>{k--;draw()};draw();quiz('qb',QB);
- (function f(now){if(!live)return;const cv=$('#updown');if(cv)towers(cv,calm?.35:((now||0)/9000)%1);requestAnimationFrame(f)})()}});
+ (function f(now){if(!live)return;now=now||0;if(play)tp+=Math.min(250,now-lastT);lastT=now;const cv=$('#updown');if(cv)towers(cv,calm?.35:(tp/9000)%1);requestAnimationFrame(f)})()}});
 function towers(cv,t){const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);const R=w*.8,Lx=w*.2,bw=Math.min(190,w*.34),bh=(h-76)/7,top=40,Y=i=>top+i*bh+bh/2,u=t*14.4,v=Math.min(u,14),step=v<6.5?Math.round(v):v>7.5?Math.round(Math.max(0,Math.min(6,13.5-v))):-1;txt(c,'שולח: יורדים',R,18,17,COL[0]);txt(c,'מקבל: עולים',Lx,18,17,COL[0]);
  for(let i=0;i<7;i++){const n=7-i,k=COL[n]||'#6b70a8';for(const[x,on]of[[R,v<6.5&&step===i],[Lx,v>7.5&&step===i]]){c.globalAlpha=n<5&&!on?.6:1;c.fillStyle=on?k:'#0b0d2b';c.strokeStyle=k;c.lineWidth=2;rr(c,x-bw/2,Y(i)-bh*.42,bw,bh*.84,9);c.fill();c.stroke();txt(c,n+' '+TOWER[i][1],x,Y(i),Math.min(16,bw*.1),on?'#03041a':'#f1f2ff',500);c.globalAlpha=1}}
  c.strokeStyle='#6b70a8';c.lineWidth=3;c.beginPath();c.moveTo(R,Y(6)+bh*.42);c.lineTo(R,h-14);c.lineTo(Lx,h-14);c.lineTo(Lx,Y(6)+bh*.42);c.stroke();
@@ -483,20 +653,22 @@ function towers(cv,t){const[c,w,h]=fit(cv);c.clearRect(0,0,w,h);const R=w*.8,Lx=
 /* ---------- pages ---------- */
 function gateHTML(k,label){return`<section class="panel gate" id="gate"><ul class="checks">${NEED[k].map(x=>`<li data-k="${x}">${LBL[x]}</li>`).join('')}</ul><button class="btn" id="next">${label}</button><p class="mut" id="why"></p></section>`}
 function paintGate(){const k=PAGES[cur][0],n=NEED[k];if(!n||!$('#next'))return;let left=0;n.forEach(x=>{const d=!!S.done[x],li=$(`[data-k="${x}"]`);if(!d)left++;if(li){li.classList.toggle('y',d)}});$('#next').disabled=left>0;$('#why').textContent=left?(left===1?'נשאר עוד צעד אחד.':`נשארו עוד ${left} צעדים.`):'הכול הושלם. אפשר להתקדם.';if(!left&&S.max<cur+1){setTimeout(()=>Snd.play('unlock'),600);S.max=cur+1;save();nav()}}
-const NEXT={basics:'יוצאים לדרך עם צילום המסך',send:'כניסה לשכבת היישום',layer7:'המשך לשכבת הייצוג',layer6:'המשך לשכבת השיחה',layer5:'המשך להשוואה',compare:'המשך לפניות',tickets:'לסיום המסע'};
+const NEXT={basics:'יוצאים לדרך עם צילום המסך',send:'כניסה לשכבת היישום',layer7:'המשך לשכבת הייצוג',layer6:'המשך לשכבת השיחה',layer5:'המשך לסיכום',compare:'המשך לתרגול',tickets:'לסיום המסע'};
+const jumpHTML=t=>`<div class="jump"><p>${t}</p><button class="btn soft" data-jump>לתרגול ↓</button></div>`;
+function bindJump(){$$('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#practice');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});const f=t.querySelector('h2,h3');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}})}
 function layerPage(n){const d=L[n],g={7:matchHTML('g7'),6:g6HTML,5:g5HTML}[n];return{html:`
-<section class="hero"><div><h1 tabindex="-1"><span class="tint">${d.t}</span></h1><p class="mut" dir="ltr" style="text-align:right;font-family:var(--disp);font-size:14px">${d.en} Layer ${n}</p><p class="lead">${d.lead}</p></div>${card(n)}</section>
+<section class="hero"><div><h1 tabindex="-1"><span class="tint">${d.t}</span></h1><p class="mut" dir="ltr" style="text-align:right;font-family:var(--disp);font-size:14px">${d.en} Layer ${n}</p><p class="lead">${d.lead}</p></div><button class="flipcard" aria-pressed="false" aria-label="קלף שכבה ${n}. בגב הקלף: השאלה של השכבה"><span class="fc-in"><span class="fc-f">${card(n)}</span><span class="fc-b" style="--c:${COL[n]}"><b>${n}</b><em>השאלה של השכבה</em><strong>${{7:'איזה שירות מבקשים?',6:'באיזו צורה המידע מיוצג?',5:'איך השיחה מתנהלת?'}[n]}</strong></span></span></button></section>
 <section class="panel"><h2>איפה אנחנו במסע?</h2><p class="lead">${d.trail}</p><dl class="terms">${d.terms.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('')}</dl></section>
-<section class="panel film" id="film"><h2>מה קורה לצילום המסך כאן?</h2><canvas role="img" aria-label="אנימציית הסבר עם כתוביות"></canvas><p class="capt" aria-live="polite"></p><div class="row"><button class="btn" id="play">צפייה בסרטון</button><div class="bar seek" role="slider" tabindex="0" aria-label="מיקום בסרטון" aria-valuemin="0" aria-valuemax="${Math.round(VOICE[n]?VOICE[n].total:28)}" aria-valuenow="0"><span></span><i></i></div><span class="mut tm">0:00 / 0:${String(Math.round(VOICE[n]?VOICE[n].total:28)).padStart(2,"0")}</span></div>${VOICE[n]?'<p class="mut">הקריינות נוצרה בבינה מלאכותית. הטקסט המלא מופיע ככתוביות.</p>':''}</section>
-<section class="three">${d.roles.map(r=>`<div class="panel"><h2 class="tint">${r[0]}</h2><p>${r[1]}</p></div>`).join('')}</section>
+<section class="panel film" id="film"><h2>מה קורה לצילום המסך כאן?</h2><canvas role="img" aria-label="אנימציית הסבר עם כתוביות"></canvas><p class="capt" aria-live="polite"></p><div class="row"><button class="btn playb" id="play" aria-label="צפייה בסרטון" title="צפייה בסרטון"></button>${VOICE[n]?'<button class="vbtn" id="vmute" aria-pressed="true"></button>':''}<div class="bar seek" role="slider" tabindex="0" aria-label="מיקום בסרטון" aria-valuemin="0" aria-valuemax="${Math.round(VOICE[n]?VOICE[n].total:28)}" aria-valuenow="0"><span></span><i></i></div><span class="mut tm" dir="ltr">0:00 / 0:${String(Math.round(VOICE[n]?VOICE[n].total:28)).padStart(2,"0")}</span></div>${VOICE[n]?'<p class="mut">הקריינות נוצרה בבינה מלאכותית. הטקסט המלא מופיע ככתוביות.</p>':''}</section>
+<section class="three">${d.roles.map(r=>`<button class="flip" aria-pressed="false"><span class="fl-in"><span class="fl-f"><h2 class="tint">${r[0]}</h2><small>↻ ההסבר בצד השני</small></span><span class="fl-b"><p>${r[1]}</p></span></span></button>`).join('')}</section>
 <p class="lead">${d.note}</p>
 <section class="panel"><h2>איך זה נשמע במוקד?</h2><blockquote>״${d.tk[0]}״</blockquote><div><h3 class="tint">מה כדאי לשאול</h3><p>״${d.tk[1]}״</p></div><div><h3 class="tint">מה נלמד מהתשובה</h3><p>${d.tk[2]}</p></div></section>
-<section class="panel"><h2>${d.gt}</h2>${g}</section>${quizHTML('q'+n,d.q)}${gateHTML('layer'+n,NEXT['layer'+n])}`,init(){film(n);({7:()=>match('g7'),6:g6,5:g5})[n]();quiz('q'+n,d.q)}}}
+<section class="panel" id="practice"><h2>${d.gt}</h2>${g}</section>${quizHTML('q'+n,d.q)}${gateHTML('layer'+n,NEXT['layer'+n])}`,init(){if(matchMedia('(hover: none)').matches)$$('.flip,.flipcard').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o)});film(n);({7:()=>match('g7'),6:g6,5:g5})[n]();quiz('q'+n,d.q)}}}
 const VIEW={
-home:()=>({html:`<section class="panel home" style="background:none;box-shadow:none"><h1 class="logo" tabindex="-1"><span class="a">BEHIND THE</span><span class="b grad">SCREEN</span></h1><span class="mirror grad" aria-hidden="true">SCREEN</span><p class="lead"><strong>״שלחתי ולא קיבלתי תשובה. זה תקוע אצלכם?״</strong><br>שומעים את זה כל יום. כשמבינים מה קורה מאחורי המסך, פותרים מהר יותר.</p>${S.max>0&&uname()?`<p class="hi">שלום ${uname()}, ממשיכים מאיפה שעצרנו?</p>`:''}<label class="nm" for="uname">איך לקרוא לך?<input id="uname" maxlength="24" autocomplete="given-name" placeholder="שם פרטי" value="${uname()}"></label><button class="btn" id="go">${S.max>0?'המשך המסע':'כניסה לרשת'}</button><p class="mut">מסע בשכבות 7, 6 ו־5 של מודל OSI, כ־15 דקות</p></section>`,init(){$('#uname').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#go').onclick=()=>{S.name=$('#uname').value.trim().slice(0,24);S.max=Math.max(1,S.max);save();go(Math.min(S.max,PAGES.length-1))}}}),
+home:()=>({html:`<section class="panel home" style="background:none;box-shadow:none"><h1 class="logo" tabindex="-1"><span class="a">BEHIND THE</span><span class="b grad">SCREEN</span></h1><span class="mirror grad" aria-hidden="true">SCREEN</span><p class="lead">כל פנייה במוקד מתחילה בפעולה פשוטה על המסך. במסע הקצר הזה נגלה מה קורה מאחוריה, וכך נדע לשאול את השאלות שמקצרות את הדרך לפתרון.</p>${S.max>0&&uname()?`<p class="hi">שלום ${uname()}, ממשיכים מאיפה שעצרנו?</p>`:''}<label class="nm" for="uname">איך לקרוא לך?<input id="uname" maxlength="24" autocomplete="given-name" placeholder="שם פרטי" value="${uname()}"></label><button class="btn" id="go">${S.max>0?'המשך המסע':'כניסה לרשת'}</button>${S.max>0?'<button class="btn soft" id="restart">התחלה מחדש</button>':''}<p class="mut">מסע בשכבות 7, 6 ו־5 של מודל OSI, כ־15 דקות</p></section>`,init(){const rs=$('#restart');if(rs)rs.onclick=()=>{if(!rs.dataset.y){rs.dataset.y=1;rs.textContent='למחוק את ההתקדמות ולהתחיל מההתחלה? לחיצה נוספת לאישור';return}S={max:1,done:{},name:$('#uname').value.trim().slice(0,24)};save();paintRail();go(1)};$('#uname').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#go').onclick=()=>{S.name=$('#uname').value.trim().slice(0,24);S.max=Math.max(1,S.max);save();go(resumeAt())}}}),
 basics:VIEWB,
 send:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">מה קורה <span class="tint">מאחורי המסך?</span></h1><p class="lead">מודל OSI מתאר תקשורת בשבע שכבות של תפקידים. נעקוב אחרי צילום מסך של תקלה בשלוש העליונות.</p></section>
-<section class="panel compose" id="comp"><h2>פנייה חדשה למוקד</h2><p>״מופיעה לי שגיאה במערכת. מצורף צילום מסך.״</p><canvas id="prev" width="480" height="320" role="img" aria-label="צילום מסך של הודעת שגיאה"></canvas><div class="row"><button class="btn" id="snd">שליחה</button></div></section>
+<section class="panel compose" id="comp"><h2>פנייה חדשה למוקד</h2><p class="mut">כך נראית הפנייה מהצד של המשתמש, רגע לפני השליחה.</p><div class="chatwin"><div class="crm-win"><span class="dotz" aria-hidden="true"><i></i><i></i><i></i></span><span>צ׳אט תמיכה · מוקד Help Desk</span></div><div class="chat-body"><div class="cmsg in"><span class="av" aria-hidden="true">מ</span><div class="bub"><b>המוקד</b>שלום, כאן המוקד. במה אפשר לעזור?<time>08:41</time></div></div></div><div class="chat-compose"><div class="draft"><p>מופיעה לי שגיאה במערכת. מצורף צילום מסך.</p><div class="attach"><canvas id="prev" width="480" height="320" role="img" aria-label="צילום מסך של הודעת שגיאה"></canvas><span>📎 צילום_מסך.png</span></div></div><button class="btn sendb" id="snd" aria-label="שליחת הפנייה">שליחה <span aria-hidden="true">➤</span></button></div></div></section>
 <section class="panel" id="stk" hidden><div class="stackwrap"><div class="stage" role="img" aria-label="המסך מסתובב ונפרד לשלוש שכבות"><div class="stk">${[0,5,6,7].map(n=>`<div class="slab" data-n="${n}" style="--c:${n?COL[n]:'#4a4f86'}">${[0,1,2,3,4].map(i=>`<u style="transform:translateZ(${i*1.6}px)"></u>`).join('')}<div class="face" style="transform:translateZ(8.5px)">${n===7?'<canvas width="480" height="320"></canvas>':n?`<div class="card" style="width:80%;aspect-ratio:1.5;background:none;box-shadow:none;--c:${COL[n]}"><style>.face .card::before{display:none}</style>${ICON[n]}</div>`:''}</div></div>`).join('')}</div></div>
 <ul class="legend">${[7,6,5].map(n=>`<li style="--c:${COL[n]}"><b>${n} · ${NAME[n]}</b>${{7:'יישום: שירותי תקשורת',6:'ייצוג: צורת הנתונים',5:'שיחה: הקמה, ניהול וסיום'}[n]}</li>`).join('')}<li style="--c:#b3b8e2"><b>4–1</b>הבסיס להעברת הנתונים. להקשר בלבד.</li></ul></div><div class="row"><button class="btn soft" id="rep">צפייה חוזרת</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="מיקום באנימציה" disabled></div><p class="mut">השכבות הן מפת תפקידים. במערכת אמיתית תוכנה אחת יכולה למלא כמה תפקידים.</p></section>${gateHTML('send',NEXT.send)}`,
  init(){$('#prev').getContext('2d').drawImage(shot,0,0);$('.slab[data-n="7"] canvas').getContext('2d').drawImage(shot,0,0);let live=true,id=0;loops.push(()=>live=false);const sl=$$('.slab'),st=$('.stk'),lg=$$('.legend li'),sc=$('#scrub');
@@ -505,24 +677,24 @@ send:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">מה �
  const open=()=>{$('#comp').hidden=true;$('#stk').hidden=false};sc.oninput=()=>{id++;pose(sc.value/1000)};$('#rep').onclick=play;$('#snd').onclick=()=>{open();play();$('.stage').scrollIntoView({block:'center'})};if(S.done['film-send']){open();pose(1);sc.disabled=false}}}),
 layer7:()=>layerPage(7),layer6:()=>layerPage(6),layer5:()=>layerPage(5),
 compare:()=>({html:`<section style="display:grid;gap:18px"><h1 tabindex="-1">שלוש שכבות, <span class="tint">שלושה תפקידים</span></h1><p class="lead">התפקידים משתלבים באותה תוכנה. הם אינם שלושה צעדים שהמשתמשים מבצעים.</p></section><div class="cards">${[7,6,5].map(card).join('')}</div>
-<section class="panel tbl"><table><thead><tr><th></th><th style="color:${COL[7]}">7 · יישום</th><th style="color:${COL[6]}">6 · ייצוג</th><th style="color:${COL[5]}">5 · שיחה</th></tr></thead><tbody><tr><th>התפקיד</th><td>שירותי תקשורת ליישומים</td><td>צורת הנתונים ופירושם</td><td>הקמה, ניהול וסיום</td></tr><tr><th>השאלה</th><td>איזה שירות מבקשים?</td><td>איך המידע מיוצג?</td><td>איך השיחה מתנהלת?</td></tr><tr><th>דוגמה</th><td>בקשת דף ב־HTTP</td><td>קריאת טקסט ב־UTF-8</td><td>סיום מסודר של שיחה</td></tr></tbody></table></section>
+<section class="panel tbl"><table><thead><tr><th></th><th style="color:${COL[7]}">7 · יישום</th><th style="color:${COL[6]}">6 · ייצוג</th><th style="color:${COL[5]}">5 · שיחה</th></tr></thead><tbody><tr><th>התפקיד</th><td>שירותי תקשורת ליישומים</td><td>צורת הנתונים ופירושם</td><td>הקמה, ניהול וסיום</td></tr><tr><th>השאלה</th><td>איזה שירות מבקשים?</td><td>איך המידע מיוצג?</td><td>איך השיחה מתנהלת?</td></tr><tr><th>דוגמה</th><td>בקשת דף ב־HTTP</td><td>קריאת טקסט ב־UTF-8</td><td>סיום מסודר של שיחה</td></tr></tbody></table><div class="tblm">${[[7,'יישום','שירותי תקשורת ליישומים','איזה שירות מבקשים?','בקשת דף ב־HTTP'],[6,'ייצוג','צורת הנתונים ופירושם','איך המידע מיוצג?','קריאת טקסט ב־UTF-8'],[5,'שיחה','הקמה, ניהול וסיום','איך השיחה מתנהלת?','סיום מסודר של שיחה']].map(x=>`<div class="tbc" style="--c:${COL[x[0]]}"><b>${x[0]} · ${x[1]}</b><dl><div><dt>התפקיד</dt><dd>${x[2]}</dd></div><div><dt>השאלה</dt><dd>${x[3]}</dd></div><div><dt>דוגמה</dt><dd>${x[4]}</dd></div></dl></div>`).join('')}</div></section>
 <section class="panel"><h2>איזה תפקיד מתואר?</h2>${matchHTML('gc')}</section>${gateHTML('compare',NEXT.compare)}`,init(){match('gc')}}),
 tickets:()=>({html:`<section class="thead"><h1 tabindex="-1">5 פניות <span class="tint">מחכות במוקד</span></h1><p class="lead">פנייה אחת בכל פעם: לבחור את השאלה שמוסיפה מידע, בלי לקבוע מראש מה התקלקל.</p></section>
 <div class="tk" id="tk"><div class="tabs" role="tablist" aria-label="פניות">${T.map((t,i)=>`<button class="tab" role="tab" id="tt${i}" aria-controls="tp${i}" aria-selected="false" tabindex="-1"><span class="st" aria-hidden="true"></span><span class="tw">פנייה </span>${i+1}</button>`).join('')}</div>
-${T.map((t,i)=>`<div class="tpanel" role="tabpanel" id="tp${i}" aria-labelledby="tt${i}" hidden>${ticketHTML(i)}</div>`).join('')}<span class="tnav" id="tnav"><button class="btn soft" id="tprev">→ לפנייה הקודמת</button><button class="btn" id="tnext">לפנייה הבאה ←</button></span></div><div hidden>${gateHTML('tickets',NEXT.tickets)}</div>`,init(){T.forEach((t,i)=>quiz('t'+(i+1),t));
+${T.map((t,i)=>`<div class="tpanel" role="tabpanel" id="tp${i}" aria-labelledby="tt${i}" hidden>${ticketHTML(i)}</div>`).join('')}<span class="tnav" id="tnav"><button class="btn back" id="tprev">→ לפנייה הקודמת</button><button class="btn" id="tnext">לפנייה הבאה ←</button></span></div><div hidden>${gateHTML('tickets',NEXT.tickets)}</div>`,init(){T.forEach((t,i)=>quiz('t'+(i+1),t));
  const tabs=$$('.tab'),pans=$$('.tpanel'),nx=$('#tnext'),pv=$('#tprev'),nv=$('#tnav'),N=T.length,dn=()=>T.map((t,i)=>!!S.done['t'+(i+1)]);let c=dn().indexOf(false);if(c<0)c=0;
  const paint=()=>{const d=dn(),open=d.indexOf(false);tabs.forEach((b,j)=>{b.classList.toggle('y',d[j]);b.setAttribute('aria-label',`פנייה ${j+1}${d[j]?', נענתה':''}`)});pans.forEach((p,j)=>{const st=$('.pill.st',p);st.textContent=d[j]?'טופלה':'פתוחה';st.classList.toggle('ok',d[j])});
   pv.hidden=c===0;if(c<N-1)nx.textContent='לפנייה הבאה ←';else nx.textContent=open>=0?'לפנייה שלא נענתה ←':'לסיום המסע ←';nx.disabled=!d[c]};
- const show=(i,focus)=>{c=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pans.forEach((p,j)=>p.hidden=j!==i);$('.tq-side .row',pans[i]).appendChild(nv);paint();if(focus){$('#tk').scrollIntoView({behavior:'smooth',block:'start'});const h=$('h3',pans[i]);h.tabIndex=-1;h.focus({preventScroll:true})}};
+ const show=(i,focus)=>{c=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});pans.forEach((p,j)=>p.hidden=j!==i);$('.tqnav',pans[i]).append(pv,nx);paint();if(focus){$('#tk').scrollIntoView({behavior:'smooth',block:'start'});const h=$('h3',pans[i]);h.tabIndex=-1;h.focus({preventScroll:true})}};
  tabs.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const n=(c+d+N)%N;show(n);tabs[n].focus();e.preventDefault()}}});
  nx.onclick=()=>{const d=dn();if(c<N-1)show(c+1,true);else if(d.indexOf(false)>=0)show(d.indexOf(false),true);else $('#next').click()};pv.onclick=()=>show(c-1,true);
  $('#tk').addEventListener('click',()=>setTimeout(paint));show(c)}}),
-finish:()=>{const nm=uname(),sum=total(),good=sum>=60,low=PK.slice().sort((a,b)=>partPts(a)-partPts(b))[0],lowTxt=PART[low].n?`שכבה ${PART[low].n}`:'הפניות במוקד',msg=sum===100?'ציון מושלם. כל תשובה נבחרה כבר בניסיון הראשון.':sum>=85?'מצוין. רוב התשובות נבחרו כבר בניסיון הראשון.':sum>=70?'יפה מאוד. הטעויות בדרך הן חלק מהלמידה.':sum>=60?`המסע הושלם. כדאי לחזור על ${lowTxt}, שם צברת הכי מעט נקודות.`:`הפעם זה היה מאתגר, וזה בסדר. מומלץ לחזור על החומר, להתחיל מ${lowTxt}, ולנסות שוב עם התחלה מחדש.`;return{html:`<section style="display:grid;gap:18px;justify-items:center;text-align:center"><h1 tabindex="-1">${good&&nm?`כל הכבוד, <span class="tint">${nm}</span>!`:nm?`${nm}, המסע <span class="tint">הושלם</span>`:'המסע <span class="tint">הושלם</span>'}</h1><p class="lead">${good&&nm?'המסע הושלם. ':''}מהיום, מאחורי כל פנייה יש שאלה טובה: איזה שירות, איזה ייצוג, איזו שיחה, ומה עדיין לא ידוע.</p></section>
+finish:()=>{const nm=uname(),sum=total(),good=sum>=60,low=PK.slice().sort((a,b)=>partPts(a)-partPts(b))[0],lowTxt=PART[low].n?`שכבה ${PART[low].n}`:'הפניות במוקד',msg=sum===100?'ציון מושלם. כל תשובה נבחרה כבר בניסיון הראשון.':sum>=85?'מצוין. רוב התשובות נבחרו כבר בניסיון הראשון.':sum>=70?'יפה מאוד. הטעויות בדרך הן חלק מהלמידה.':sum>=60?`המסע הושלם. כדאי לחזור על ${lowTxt}, שם צברת הכי מעט נקודות.`:`הפעם זה היה מאתגר, וזה בסדר. מומלץ לחזור על החומר, להתחיל מ${lowTxt}, ולנסות שוב עם התחלה מחדש.`;return{html:`<section style="display:grid;gap:18px;justify-items:center;text-align:center"><h1 tabindex="-1">${good&&nm?`כל הכבוד, <span class="tint">${nm}</span>!`:nm?`${nm}, המסע <span class="tint">הושלם</span>`:'המסע <span class="tint">הושלם</span>'}</h1><p class="lead">${good&&nm?'המסע הושלם. ':''}במסע הזה למדת להסתכל מאחורי המסך. עכשיו אפשר לזהות איזה שירות היישום מבקש, באיזו צורה המידע מיוצג ואיך השיחה מתנהלת, ולבחור את השאלה שמקדמת כל פנייה לפתרון.</p></section>
 <section class="panel" style="justify-items:center;text-align:center"><h2>${nm?`הציון של ${nm}`:'הציון במסע'}</h2><p class="score" dir="ltr">${sum} / 100</p><p class="lead" style="margin:0">${msg}</p><div class="badges big">${PK.map(badgeHTML).join('')}</div>
 <div class="cert"><label for="cname" class="mut">שם לתעודה<input id="cname" maxlength="40" autocomplete="off" value="${nm}"></label><button class="btn" id="cert">הורדת תעודת סיום</button></div></section>
 <div class="cards">${[7,6,5].map(card).join('')}</div><section class="panel gate"><p>אפשר לחזור לכל שלב מהסרגל.</p><button class="btn soft" id="rst">התחלה מחדש</button></section>`,init(){if(total()>=60)Snd.play('finish');const b=$('#rst');b.onclick=()=>{if(!b.dataset.y){b.dataset.y=1;b.textContent='למחוק את ההתקדמות? לחיצה נוספת לאישור';return}S={max:0,done:{},name:S.name};save();go(0)};$('#cert').onclick=()=>certificate($('#cname').value.trim())}}}};
 function nav(){$('#nav').innerHTML=PAGES.map((p,i)=>`<li><button data-p="${i}" ${i>S.max?'disabled':''} ${i===cur?'aria-current="page"':''}>${p[1]}${i>S.max?'<span aria-label="נעול"> 🔒</span>':''}</button></li>`).join('');$$('[data-p]').forEach(b=>b.onclick=()=>go(+b.dataset.p));const a=$('[aria-current]');if(a&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth)a.scrollIntoView({inline:'center',block:'nearest'})}
-function show(i,focus){loops.forEach(f=>f());loops=[];cur=i;const k=PAGES[i][0],n=+k.slice(5)||0,v=VIEW[k]();$('#app').style.setProperty('--c',COL[k.startsWith('layer')?n:0]);$('#app').innerHTML=v.html;nav();paintRail();v.init&&v.init();const x=$('#next');if(x){x.onclick=()=>go(i+1);paintGate()}scrollTo(0,0);if(focus)$('h1').focus({preventScroll:true});if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k)}
+function show(i,focus){loops.forEach(f=>f());loops=[];cur=i;const k=PAGES[i][0],n=+k.slice(5)||0,v=VIEW[k]();$('#app').style.setProperty('--c',COL[k.startsWith('layer')?n:0]);$('#app').innerHTML=v.html;nav();paintRail();bindJump();v.init&&v.init();const x=$('#next');if(x){x.onclick=()=>go(i+1);paintGate()}scrollTo(0,0);if(focus)$('h1').focus({preventScroll:true});if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k)}
 function go(i){if(i>S.max)return;if(i===cur){return}const k=PAGES[i][0],n=k.startsWith('layer')?+k.slice(5):0;const CAP={7:'שכבה 7: עוטפים בבקשה',6:'שכבה 6: מפרקים לפיקסלים',5:'שכבה 5: פותחים שיחה'};if(n)portal(n,CAP[n],()=>show(i,true));else if(cur===0)portal(0,'מתחברים',()=>show(i,true));else show(i,true)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
 function route(first){let i=PAGES.findIndex(p=>p[0]===location.hash.slice(1));if(i<0)i=0;if(i>S.max){i=S.max;toast('השלב הזה ייפתח אחרי השלמת השלבים שלפניו.')}if(first)show(i);else if(i!==cur)go(i);else history.replaceState(null,'','#'+PAGES[cur][0])}
